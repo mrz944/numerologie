@@ -2,14 +2,14 @@ class NumerologyService
   SPECIAL_NUMBERS = [11, 22, 33, 44, 55, 66, 77, 88, 99].freeze
 
   def initialize(datetime)
-    @datetime = DateTime.parse(datetime)
+    @datetime = datetime
   end
 
   def call
     numerology = calculate_numerology(@datetime)
 
     {
-      datetime:              @datetime, 
+      datetime:              @datetime,
       life_path:             numerology[:life_path],
       incarnation_key:       numerology[:incarnation_key],
       destiny_number:        numerology[:destiny_number],

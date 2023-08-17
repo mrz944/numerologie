@@ -21,23 +21,20 @@ class NumerologiesController < ApplicationController
 
   # POST /numerologies or /numerologies.json
   def create
-    datetime = numerology_params[:datetime]
-    numerology = NumerologyService.new(datetime).call
+    @numerology = Numerology.new(numerology_params)
+
+    numerology = NumerologyService.new(@numerology.datetime).call
     svg = SvgGeneratorService.new(numerology).call
-    send_data svg, type: 'image/svg+xml', disposition: 'inline'
 
-
-    # @numerology = Numerology.new(numerology_params)
-
-    # respond_to do |format|
-    #   if @numerology.save
-    #     format.html { redirect_to numerology_url(@numerology), notice: "Numerology was successfully created." }
-    #     format.json { render :show, status: :created, location: @numerology }
-    #   else
-    #     format.html { render :new, status: :unprocessable_entity }
-    #     format.json { render json: @numerology.errors, status: :unprocessable_entity }
-    #   end
-    # end
+    respond_to do |format|
+      if @numerology.save
+        format.html { send_data svg, type: 'image/svg+xml', disposition: 'inline' }
+        format.json { render :show, status: :created, location: @numerology }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @numerology.errors, status: :unprocessable_entity }
+      end
+    end
   end
 
   # PATCH/PUT /numerologies/1 or /numerologies/1.json
