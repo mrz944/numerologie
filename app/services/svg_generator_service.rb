@@ -29,7 +29,7 @@ class SvgGeneratorService
 
     # incarnation key
     svg.at_css('text#incarnation_key>tspan').content = @numerology[:incarnation_key][0]
-    svg.at_css('text#negative_incarnation_key>tspan').content = @numerology[:negative_incarnation_key][0]
+    svg.at_css('text#incarnation_key_negative>tspan').content = @numerology[:incarnation_key_negative][0]
 
     # soul cycles
     (0..7).each do |i|

@@ -32,23 +32,43 @@
                 </text>
             </g>
             <g id="full_shaman_age" transform="translate(76.000000, 457.000000)" font-size="20">
-                <text id="incarnation_cross">
-                    <tspan x="37" y="52">41</tspan>
+                <text>
+                    <tspan x="0" y="0">DŻ</tspan>
                 </text>
                 <text id="life_path">
-                    <tspan x="0" y="52">32</tspan>
+                    <tspan x="50" y="0">32</tspan>
                 </text>
-                <text id="full_shaman_age_2">
-                    <tspan x="32.01" y="19">550</tspan>
+                <text>
+                    <tspan x="72" y="0">.</tspan>
+                </text>
+                <text id="incarnation_cross">
+                    <tspan x="80" y="0">41</tspan>
+                </text>
+
+                <text>
+                    <tspan x="0" y="33">PWS</tspan>
                 </text>
                 <text id="full_shaman_age_1">
-                    <tspan x="0" y="19">38</tspan>
+                    <tspan x="50" y="33">38</tspan>
                 </text>
-                <text id=".">
-                    <tspan x="22.91" y="19">.</tspan>
+                <text>
+                    <tspan x="72" y="33">.</tspan>
                 </text>
-                <text id=".">
-                    <tspan x="22.91" y="52">.</tspan>
+                <text id="full_shaman_age_2">
+                    <tspan x="80" y="33">550</tspan>
+                </text>
+                
+                <text>
+                    <tspan x="0" y="66">WLD</tspan>
+                </text>
+                <text id="full_gift_number">
+                    <tspan x="50" y="66">140</tspan>
+                </text>
+                <text>
+                    <tspan x="82" y="66">.</tspan>
+                </text>
+                <text id="full_gift_number_negative">
+                    <tspan x="90" y="66">48</tspan>
                 </text>
             </g>
             <text id="incarnation_key" font-size="20">
@@ -56,7 +76,7 @@
             </text>
             <g id="soul_cycles" transform="translate(348.000000, 153.000000)" font-size="20">
             </g>
-            <text id="negative_incarnation_key" font-size="20">
+            <text id="incarnation_key_negative" font-size="20">
                 <tspan x="266" y="344">10</tspan>
             </text>
             <g id="soul_cycles" transform="translate(348.000000, 153.000000)" font-size="20">
