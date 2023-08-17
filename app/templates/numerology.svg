@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800px" height="600px" viewBox="0 0 800 600" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 41.2 (35397) - http://www.bohemiancoding.com/sketch -->
+    <title>Artboard</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" font-family="BodoniSvtyTwoITCTT-Book, Bodoni 72" font-weight="normal">
+        <g id="Artboard" fill="#000000">
+            <g id="date" transform="translate(218.000000, 271.000000)" font-size="48">
+                <text id="day">
+                    <tspan x="0.416" y="45">14</tspan>
+                </text>
+                <text id=".">
+                    <tspan x="52.284" y="45">.</tspan>
+                </text>
+                <text id="month">
+                    <tspan x="65.416" y="45">04</tspan>
+                </text>
+                <text id=".">
+                    <tspan x="117.284" y="45">.</tspan>
+                </text>
+                <text id="year">
+                    <tspan x="130.332" y="45">1994</tspan>
+                </text>
+                <text id="hour">
+                    <tspan x="248.416" y="45">18</tspan>
+                </text>
+                <text id="minutes">
+                    <tspan x="313.416" y="45">51</tspan>
+                </text>
+                <text id=":">
+                    <tspan x="300.284" y="45">:</tspan>
+                </text>
+            </g>
+            <g id="full_shaman_age" transform="translate(76.000000, 457.000000)" font-size="20">
+                <text id="incarnation_cross">
+                    <tspan x="37" y="52">41</tspan>
+                </text>
+                <text id="life_path">
+                    <tspan x="0" y="52">32</tspan>
+                </text>
+                <text id="full_shaman_age_2">
+                    <tspan x="32.01" y="19">550</tspan>
+                </text>
+                <text id="full_shaman_age_1">
+                    <tspan x="0" y="19">38</tspan>
+                </text>
+                <text id=".">
+                    <tspan x="22.91" y="19">.</tspan>
+                </text>
+                <text id=".">
+                    <tspan x="22.91" y="52">.</tspan>
+                </text>
+            </g>
+            <text id="incarnation_key" font-size="20">
+                <tspan x="266" y="270">10</tspan>
+            </text>
+            <g id="soul_cycles" transform="translate(348.000000, 153.000000)" font-size="20">
+                <text id="fourth_cycle">
+                    <tspan x="103" y="19">10</tspan>
+                </text>
+                <g id="third_cycle" transform="translate(42.000000, 37.000000)">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="123" y="19">10</tspan>
+                    </text>
+                </g>
+                <g id="second_cycle" transform="translate(16.000000, 66.000000)">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="54" y="19">10</tspan>
+                    </text>
+                    <text id="3">
+                        <tspan x="117" y="19">10</tspan>
+                    </text>
+                    <text id="4">
+                        <tspan x="181" y="19">10</tspan>
+                    </text>
+                </g>
+                <g id="first_cycle" transform="translate(0.000000, 98.000000)">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="27" y="19">10</tspan>
+                    </text>
+                    <text id="3">
+                        <tspan x="54" y="19">10</tspan>
+                    </text>
+                    <text id="4">
+                        <tspan x="81" y="19">10</tspan>
+                    </text>
+                    <text id="5">
+                        <tspan x="118" y="19">10</tspan>
+                    </text>
+                    <text id="6">
+                        <tspan x="148" y="19">10</tspan>
+                    </text>
+                    <text id="7">
+                        <tspan x="183" y="19">10</tspan>
+                    </text>
+                    <text id="8">
+                        <tspan x="213" y="19">10</tspan>
+                    </text>
+                </g>
+            </g>
+            <g id="family_cycles" transform="translate(348.000000, 325.000000)" font-size="20">
+                <text id="fourth_cycle">
+                    <tspan x="103" y="127">10</tspan>
+                </text>
+                <g id="third_cycle" transform="translate(42.000000, 67.000000)">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="123" y="19">10</tspan>
+                    </text>
+                </g>
+                <g id="second_cycle" transform="translate(16.000000, 33.000000)">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="54" y="19">10</tspan>
+                    </text>
+                    <text id="3">
+                        <tspan x="117" y="19">10</tspan>
+                    </text>
+                    <text id="4">
+                        <tspan x="181" y="19">10</tspan>
+                    </text>
+                </g>
+                <g id="first_cycle">
+                    <text id="1">
+                        <tspan x="0" y="19">10</tspan>
+                    </text>
+                    <text id="2">
+                        <tspan x="27" y="19">10</tspan>
+                    </text>
+                    <text id="3">
+                        <tspan x="54" y="19">10</tspan>
+                    </text>
+                    <text id="4">
+                        <tspan x="81" y="19">10</tspan>
+                    </text>
+                    <text id="5">
+                        <tspan x="118" y="19">10</tspan>
+                    </text>
+                    <text id="6">
+                        <tspan x="148" y="19">10</tspan>
+                    </text>
+                    <text id="7">
+                        <tspan x="183" y="19">10</tspan>
+                    </text>
+                    <text id="8">
+                        <tspan x="213" y="19">10</tspan>
+                    </text>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
