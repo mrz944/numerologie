@@ -26,6 +26,8 @@ class SvgGeneratorService
     svg.at_css('g#full_shaman_age>#life_path>tspan').content = @numerology[:life_path][0]
     svg.at_css('g#full_shaman_age>#full_shaman_age_2>tspan').content = @numerology[:full_shaman_age][1]
     svg.at_css('g#full_shaman_age>#full_shaman_age_1>tspan').content = @numerology[:full_shaman_age][0]
+    svg.at_css('g#full_shaman_age>#full_gift_number>tspan').content = @numerology[:full_gift_number][0]
+    svg.at_css('g#full_shaman_age>#full_gift_number_negative>tspan').content = @numerology[:full_gift_number_negative][0]
 
     # incarnation key
     svg.at_css('text#incarnation_key>tspan').content = @numerology[:incarnation_key][0]
