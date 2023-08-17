@@ -9,18 +9,19 @@ class NumerologyService
     numerology = calculate_numerology(@datetime)
 
     {
-      datetime:              @datetime,
-      life_path:             numerology[:life_path],
-      incarnation_key:       numerology[:incarnation_key],
-      destiny_number:        numerology[:destiny_number],
-      soul_cycles:           numerology[:soul_cycles],
-      family_cycles:         numerology[:family_cycles],
-      gift_number:           numerology[:gift_number],
-      gift_conncting_number: numerology[:gift_conncting_number],
-      full_gift_number:      numerology[:full_gift_number],
-      full_shaman_age:       numerology[:full_shaman_age],
-      incarnation_cross:     numerology[:incarnation_cross],
-      turning_points:        numerology[:turning_points]
+      datetime:                 @datetime,
+      life_path:                numerology[:life_path],
+      incarnation_key:          numerology[:incarnation_key],
+      negative_incarnation_key: numerology[:negative_incarnation_key],
+      destiny_number:           numerology[:destiny_number],
+      soul_cycles:              numerology[:soul_cycles],
+      family_cycles:            numerology[:family_cycles],
+      gift_number:              numerology[:gift_number],
+      gift_conncting_number:    numerology[:gift_conncting_number],
+      full_gift_number:         numerology[:full_gift_number],
+      full_shaman_age:          numerology[:full_shaman_age],
+      incarnation_cross:        numerology[:incarnation_cross],
+      turning_points:           numerology[:turning_points]
     }
   end
 
@@ -29,6 +30,7 @@ class NumerologyService
   def calculate_numerology(datetime)
     life_path = reduce([sum_digits(datetime.strftime('%d%m%Y'))])
     incarnation_key = reduce([sum_digits(datetime.strftime('%d%m'))])
+    negative_incarnation_key = [(datetime.strftime('%d').to_i - datetime.strftime('%m').to_i).abs]
     destiny_number = reduce([sum_digits(datetime.strftime('%Y'))])
     soul_cycles = calculate_soul_cycles(datetime)
     family_cycles = calculate_family_cycles(datetime, soul_cycles)
@@ -39,22 +41,23 @@ class NumerologyService
       (soul_cycles.last - family_cycles.last).abs,
       soul_cycles.last + family_cycles.last
     ]
-    incarnation_cross = reduce([life_path.first + incarnation_key.first])
+    incarnation_cross = reduce([life_path.first - incarnation_key.first])
     turning_points = calculate_turning_points(datetime)
 
     {
-      datetime:              datetime, 
-      life_path:             life_path,
-      incarnation_key:       incarnation_key,
-      destiny_number:        destiny_number,
-      soul_cycles:           soul_cycles,
-      family_cycles:         family_cycles,
-      gift_number:           gift_number,
-      gift_conncting_number: gift_conncting_number,
-      full_gift_number:      full_gift_number,
-      full_shaman_age:       full_shaman_age,
-      incarnation_cross:     incarnation_cross,
-      turning_points:        turning_points
+      datetime:                 datetime, 
+      life_path:                life_path,
+      incarnation_key:          incarnation_key,
+      negative_incarnation_key: negative_incarnation_key,
+      destiny_number:           destiny_number,
+      soul_cycles:              soul_cycles,
+      family_cycles:            family_cycles,
+      gift_number:              gift_number,
+      gift_conncting_number:    gift_conncting_number,
+      full_gift_number:         full_gift_number,
+      full_shaman_age:          full_shaman_age,
+      incarnation_cross:        incarnation_cross,
+      turning_points:           turning_points
     }
   end
 
@@ -82,7 +85,6 @@ class NumerologyService
     # incarnation_key = reduce([incarnation_key]).last
     incarnation_key = datetime.strftime('%d%m').split('').map(&:to_i).sum
     incarnation_key = reduce([incarnation_key]).first
-
 
     first_cycles = []
     first_cycles[0] = incarnation_key + full_date[4].to_i
