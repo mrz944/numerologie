@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  root 'numerologies#index'
+  root 'numerologies#create'
 
   resources :numerologies
 end
