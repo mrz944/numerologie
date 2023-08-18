@@ -23,7 +23,7 @@ class NumerologiesController < ApplicationController
   def create
     @numerology = Numerology.new(numerology_params)
 
-    numerology = NumerologyService.new(@numerology.datetime).call
+    numerology = NumerologyService.new(@numerology.name, @numerology.datetime).call
     svg = SvgGeneratorService.new(numerology).call
 
     respond_to do |format|

@@ -8,7 +8,7 @@ class SvgGeneratorService
   def call
     svg = Nokogiri::XML(File.open(Rails.root.join('app', 'templates', 'numerology.svg')))
     populate_svg(svg)
-    save_svg(svg)
+    svg.to_xml
   end
 
   private
@@ -54,9 +54,13 @@ class SvgGeneratorService
     svg.at_css('g#family_cycles>#third_cycle>#1>tspan').content = @numerology[:family_cycles][2][0]
     svg.at_css('g#family_cycles>#third_cycle>#2>tspan').content = @numerology[:family_cycles][2][1]
     svg.at_css('g#family_cycles>#fourth_cycle>tspan').content = @numerology[:family_cycles][3]
-  end
 
-  def save_svg(svg)
-    svg.to_xml
+    svg.at_css('text#name>tspan').content = @numerology[:name]
+    svg.at_css('text#classic_soul>tspan').content = @numerology[:classic_numerology][:soul]
+    svg.at_css('text#classic_personality>tspan').content = @numerology[:classic_numerology][:personality]
+    svg.at_css('text#classic_expression>tspan').content = @numerology[:classic_numerology][:expression]
+    svg.at_css('text#chaldean_soul>tspan').content = @numerology[:chaldean_numerology][:soul]
+    svg.at_css('text#chaldean_personality>tspan').content = @numerology[:chaldean_numerology][:personality]
+    svg.at_css('text#chaldean_expression>tspan').content = @numerology[:chaldean_numerology][:expression]
   end
 end

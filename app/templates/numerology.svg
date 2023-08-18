@@ -5,7 +5,7 @@
     <defs></defs>
     <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" font-family="BodoniSvtyTwoITCTT-Book, Bodoni 72" font-weight="normal">
         <g id="Artboard" fill="#000000">
-            <g id="date" transform="translate(218.000000, 271.000000)" font-size="48">
+            <g id="date" transform="translate(218.000000, 200.000000)" font-size="48">
                 <text id="day">
                     <tspan x="0.416" y="45">14</tspan>
                 </text>
@@ -31,55 +31,17 @@
                     <tspan x="300.284" y="45">:</tspan>
                 </text>
             </g>
-            <g id="full_shaman_age" transform="translate(76.000000, 457.000000)" font-size="20">
-                <text>
-                    <tspan x="0" y="0">DŻ</tspan>
-                </text>
-                <text id="life_path">
-                    <tspan x="50" y="0">32</tspan>
-                </text>
-                <text>
-                    <tspan x="72" y="0">.</tspan>
-                </text>
-                <text id="incarnation_cross">
-                    <tspan x="80" y="0">41</tspan>
-                </text>
 
-                <text>
-                    <tspan x="0" y="33">PWS</tspan>
-                </text>
-                <text id="full_shaman_age_1">
-                    <tspan x="50" y="33">38</tspan>
-                </text>
-                <text>
-                    <tspan x="72" y="33">.</tspan>
-                </text>
-                <text id="full_shaman_age_2">
-                    <tspan x="80" y="33">550</tspan>
-                </text>
-                
-                <text>
-                    <tspan x="0" y="66">WLD</tspan>
-                </text>
-                <text id="full_gift_number">
-                    <tspan x="50" y="66">140</tspan>
-                </text>
-                <text>
-                    <tspan x="82" y="66">.</tspan>
-                </text>
-                <text id="full_gift_number_negative">
-                    <tspan x="90" y="66">48</tspan>
-                </text>
-            </g>
+
             <text id="incarnation_key" font-size="20">
-                <tspan x="266" y="270">10</tspan>
+                <tspan x="266" y="199">10</tspan>
             </text>
-            <g id="soul_cycles" transform="translate(348.000000, 153.000000)" font-size="20">
-            </g>
             <text id="incarnation_key_negative" font-size="20">
-                <tspan x="266" y="344">10</tspan>
+                <tspan x="266" y="273">10</tspan>
             </text>
-            <g id="soul_cycles" transform="translate(348.000000, 153.000000)" font-size="20">
+
+
+            <g id="soul_cycles" transform="translate(348.000000, 82.000000)" font-size="20">
                 <text id="fourth_cycle">
                     <tspan x="103" y="19">10</tspan>
                 </text>
@@ -132,7 +94,7 @@
                     </text>
                 </g>
             </g>
-            <g id="family_cycles" transform="translate(348.000000, 325.000000)" font-size="20">
+            <g id="family_cycles" transform="translate(348.000000, 254.000000)" font-size="20">
                 <text id="fourth_cycle">
                     <tspan x="103" y="127">10</tspan>
                 </text>
@@ -184,6 +146,98 @@
                         <tspan x="213" y="19">10</tspan>
                     </text>
                 </g>
+            </g>
+
+
+            <g id="full_shaman_age" transform="translate(76.000000, 337.000000)" font-size="20">
+                <text>
+                    <tspan x="0" y="0">DŻ</tspan>
+                </text>
+                <text id="life_path">
+                    <tspan x="50" y="0">32</tspan>
+                </text>
+                <text>
+                    <tspan x="72" y="0">.</tspan>
+                </text>
+                <text id="incarnation_cross">
+                    <tspan x="80" y="0">41</tspan>
+                </text>
+
+                <text>
+                    <tspan x="0" y="33">PWS</tspan>
+                </text>
+                <text id="full_shaman_age_1">
+                    <tspan x="50" y="33">38</tspan>
+                </text>
+                <text>
+                    <tspan x="72" y="33">.</tspan>
+                </text>
+                <text id="full_shaman_age_2">
+                    <tspan x="80" y="33">550</tspan>
+                </text>
+                
+                <text>
+                    <tspan x="0" y="66">WLD</tspan>
+                </text>
+                <text id="full_gift_number">
+                    <tspan x="50" y="66">140</tspan>
+                </text>
+                <text>
+                    <tspan x="82" y="66">.</tspan>
+                </text>
+                <text id="full_gift_number_negative">
+                    <tspan x="90" y="66">48</tspan>
+                </text>
+            </g>
+
+            <text id="name" font-size="20">
+                <tspan x="76" y="460">xxx xxx</tspan>
+            </text>
+            <g id="classic_numerology" transform="translate(76.000000, 490.000000)" font-size="20">
+                <text>
+                    <tspan x="0" y="0">klasyczna</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="33">LD</tspan>
+                </text>
+                <text id="classic_soul">
+                    <tspan x="50" y="33">38</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="66">LO</tspan>
+                </text>
+                <text id="classic_personality">
+                    <tspan x="50" y="66">38</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="99">LE</tspan>
+                </text>
+                <text id="classic_expression">
+                    <tspan x="50" y="99">38</tspan>
+                </text>
+            </g>
+            <g id="chaldean_numerology" transform="translate(220.000000, 490.000000)" font-size="20">
+                <text>
+                    <tspan x="0" y="0">chaldejska</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="33">LD</tspan>
+                </text>
+                <text id="chaldean_soul">
+                    <tspan x="50" y="33">38</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="66">LO</tspan>
+                </text>
+                <text id="chaldean_personality">
+                    <tspan x="50" y="66">38</tspan>
+                </text>
+                <text>
+                    <tspan x="0" y="99">LE</tspan>
+                </text>
+                <text id="chaldean_expression">
+                    <tspan x="50" y="99">38</tspan>
+                </text>
             </g>
         </g>
     </g>
