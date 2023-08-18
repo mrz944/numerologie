@@ -8,6 +8,8 @@ class NumerologiesController < ApplicationController
 
   # GET /numerologies/1 or /numerologies/1.json
   def show
+    @numerology_data = NumerologyService.new(@numerology.name, @numerology.datetime).call
+    @svg = SvgGeneratorService.new(@numerology_data).call
   end
 
   # GET /numerologies/new
@@ -23,12 +25,9 @@ class NumerologiesController < ApplicationController
   def create
     @numerology = Numerology.new(numerology_params)
 
-    numerology = NumerologyService.new(@numerology.name, @numerology.datetime).call
-    svg = SvgGeneratorService.new(numerology).call
-
     respond_to do |format|
       if @numerology.save
-        format.html { send_data svg, type: 'image/svg+xml', disposition: 'inline' }
+        format.html { redirect_to numerology_url(@numerology), notice: "Numerology was successfully created." }
         format.json { render :show, status: :created, location: @numerology }
       else
         format.html { render :new, status: :unprocessable_entity }
