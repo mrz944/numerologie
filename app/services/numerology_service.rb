@@ -143,7 +143,7 @@ class NumerologyService
   end
 
   def calculate_letters(letter_type)
-    @name.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
+    @name.gsub(' ', '').downcase.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
   end
 
   def numerology_values(numerology_map)
