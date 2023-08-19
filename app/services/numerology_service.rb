@@ -16,44 +16,14 @@ class NumerologyService
     }.freeze
 
   def initialize(name, datetime)
-    @name = name
+    @name = name.downcase
     @datetime = datetime
   end
 
   def call
-    calculate_numerology(@name, @datetime)
-  end
-
-  private
-
-  def calculate_numerology(name, datetime)
-    life_path = reduce([sum_digits(datetime.strftime('%d%m%Y'))])
-    incarnation_key = reduce([sum_digits(datetime.strftime('%d%m'))])
-    incarnation_key_negative = [(datetime.strftime('%d').to_i - datetime.strftime('%m').to_i).abs]
-    destiny_number = reduce([sum_digits(datetime.strftime('%Y'))])
-    soul_cycles = calculate_soul_cycles(datetime)
-    family_cycles = calculate_family_cycles(datetime, soul_cycles)
-    gift_number = reduce([(soul_cycles[0] - [0]).last])
-    gift_conncting_number = reduce([datetime.strftime('%y').to_i])
-    full_gift_number = reduce([gift_conncting_number.first + gift_number.first])
-    full_gift_number_negative = reduce([(gift_conncting_number.first - gift_number.first).abs])
-    full_shaman_age = [
-      (soul_cycles.last - family_cycles.last).abs,
-      soul_cycles.last + family_cycles.last
-    ]
-    incarnation_cross = reduce([life_path.first - incarnation_key.first])
-    turning_points = calculate_turning_points(datetime)
-
-    vovels = name.gsub(' ', '').downcase.gsub(/[^aeiou]/, '').chars
-    consonants = name.gsub(' ', '').downcase.gsub(/[aeiou]/, '').chars
-    classic_v = vovels.sum { |v| CLASSIC_NUMEROLOGY_MAP[v.to_sym] }
-    classic_c = consonants.sum { |c| CLASSIC_NUMEROLOGY_MAP[c.to_sym] }
-    chaldean_v = vovels.sum { |v| CHALDEAN_NUMEROLOGY_MAP[v.to_sym] }
-    chaldean_c = consonants.sum { |c| CHALDEAN_NUMEROLOGY_MAP[c.to_sym] }
-
     {
-      name:                      name,
-      datetime:                  datetime, 
+      name:                      @name,
+      datetime:                  @datetime, 
       life_path:                 life_path,
       incarnation_key:           incarnation_key,
       incarnation_key_negative:  incarnation_key_negative,
@@ -61,24 +31,18 @@ class NumerologyService
       soul_cycles:               soul_cycles,
       family_cycles:             family_cycles,
       gift_number:               gift_number,
-      gift_conncting_number:     gift_conncting_number,
+      gift_conncting_number:     gift_connecting_number,
       full_gift_number:          full_gift_number,
       full_gift_number_negative: full_gift_number_negative,
       full_shaman_age:           full_shaman_age,
       incarnation_cross:         incarnation_cross,
       turning_points:            turning_points,
-      classic_numerology: {
-        soul:        reduce([classic_v]),
-        personality: reduce([classic_c]),
-        expression:  reduce([classic_v + classic_c])
-      },
-      chaldean_numerology: {
-        soul:        reduce([chaldean_v]),
-        personality: reduce([chaldean_c]),
-        expression:  reduce([chaldean_v + chaldean_c])
-      }
+      classic_numerology:        numerology_values(CLASSIC_NUMEROLOGY_MAP),
+      chaldean_numerology:       numerology_values(CHALDEAN_NUMEROLOGY_MAP)
     }
   end
+
+  private
 
   def reduced?(number)
     number < 10 || MASTER_NUMBERS.include?(number)
@@ -95,13 +59,14 @@ class NumerologyService
     number.to_s.chars.map(&:to_i).sum
   end
 
-  def calculate_soul_cycles(datetime)
-    full_date = datetime.strftime('%d%m%Y%H%M')
+  # TODO: refactor calculate_soul_cycles and calculate_family_cycles
+  def calculate_soul_cycles
+    full_date = @datetime.strftime('%d%m%Y%H%M')
 
     # 19.07.2023 po konsultacji z Marcinem
     # incarnation_key = datetime.strftime('%d%m').to_i
     # incarnation_key = reduce([incarnation_key]).last
-    incarnation_key = datetime.strftime('%d%m').split('').map(&:to_i).sum
+    incarnation_key = @datetime.strftime('%d%m').split('').map(&:to_i).sum
     incarnation_key = reduce([incarnation_key]).first
 
     first_cycles = []
@@ -127,8 +92,8 @@ class NumerologyService
     [first_cycles, second_cycels, third_cycles, fourth_cycle]
   end
 
-  def calculate_family_cycles(datetime, soul_cycles)
-    full_date = datetime.strftime('%d%m%Y%H%M')
+  def calculate_family_cycles
+    full_date = @datetime.strftime('%d%m%Y%H%M')
 
     first_cycles = []
     (0..7).each do |i|
@@ -152,18 +117,18 @@ class NumerologyService
     [first_cycles, second_cycels, third_cycles, fourth_cycle]
   end
 
-  def calculate_turning_points(date)
-    life_path = date.strftime('%d%m%Y').split('').map(&:to_i).sum
+  def calculate_turning_points
+    life_path = @datetime.strftime('%d%m%Y').split('').map(&:to_i).sum
     life_path = reduce([life_path])
 
     turning_points = []
     turning_points[0] = {
       age: 0,
-      vibration: reduce([date.strftime('%d%m').split('').map(&:to_i).sum]) # suma dnia i miesiace
+      vibration: reduce([@datetime.strftime('%d%m').split('').map(&:to_i).sum]) # suma dnia i miesiace
     }
     turning_points[1] = {
       age: 36 - life_path.last,
-      vibration: reduce([date.strftime('%d%Y').split('').map(&:to_i).sum]) # suma dnia i roku
+      vibration: reduce([@datetime.strftime('%d%Y').split('').map(&:to_i).sum]) # suma dnia i roku
     }
     turning_points[2] = {
       age: turning_points[1][:age] + 9,
@@ -171,9 +136,77 @@ class NumerologyService
     }
     turning_points[3] = {
       age: turning_points[2][:age] + 9,
-      vibration: reduce([date.strftime('%m%Y').split('').map(&:to_i).sum]) # suma miesiaca i roku
+      vibration: reduce([@datetime.strftime('%m%Y').split('').map(&:to_i).sum]) # suma miesiaca i roku
     }
 
     turning_points
+  end
+
+  def calculate_letters(letter_type)
+    @name.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
+  end
+
+  def numerology_values(numerology_map)
+    vowels, consonants = calculate_letters(:vowels), calculate_letters(:consonants)
+    v = vowels.sum { |v| numerology_map[v.to_sym] }
+    c = consonants.sum { |c| numerology_map[c.to_sym] }
+
+    {
+      soul: reduce([v]),
+      personality: reduce([c]),
+      expression: reduce([v + c])
+    }
+  end
+
+  def life_path
+    @life_path ||= reduce([sum_digits(@datetime.strftime('%d%m%Y'))])
+  end
+
+  def incarnation_key
+    @incarnation_key ||= reduce([sum_digits(@datetime.strftime('%d%m'))])
+  end
+
+  def incarnation_key_negative
+    @incarnation_key_negative ||= [(@datetime.strftime('%d').to_i - @datetime.strftime('%m').to_i).abs]
+  end
+
+  def destiny_number
+    @destiny_number ||= reduce([sum_digits(@datetime.strftime('%Y'))])
+  end
+
+  def soul_cycles
+    @soul_cycles ||= calculate_soul_cycles
+  end
+
+  def family_cycles
+    @family_cycles ||= calculate_family_cycles
+  end
+
+  def gift_number
+    @gift_number ||= reduce([(soul_cycles[0] - [0]).last])
+  end
+
+  def gift_connecting_number
+    @gift_connecting_number ||= reduce([@datetime.strftime('%y').to_i])
+  end
+
+  def full_gift_number
+    @full_gift_number ||= reduce([gift_connecting_number.first + gift_number.first])
+  end
+
+  def full_gift_number_negative
+    @full_gift_number_negative ||= reduce([(gift_connecting_number.first - gift_number.first).abs])
+  end
+
+  def full_shaman_age
+    @full_shaman_age ||= [(soul_cycles.last - family_cycles.last).abs, soul_cycles.last + family_cycles.last]
+  end
+
+  def incarnation_cross
+    @incarnation_cross ||= reduce([life_path.first - incarnation_key.first])
+  end
+
+  def turning_points
+    @turning_points ||= calculate_turning_points
   end
 end
