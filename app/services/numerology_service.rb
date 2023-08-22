@@ -16,7 +16,7 @@ class NumerologyService
     }.freeze
 
   def initialize(name, datetime)
-    @name = name.downcase
+    @name = name
     @datetime = datetime
   end
 
@@ -143,7 +143,7 @@ class NumerologyService
   end
 
   def calculate_letters(letter_type)
-    @name.gsub(' ', '').downcase.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
+    @name.downcase.gsub(' ', '').downcase.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
   end
 
   def numerology_values(numerology_map)

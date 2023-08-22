@@ -103,4 +103,3 @@ RSpec.describe NumerologyService do
     end
   end
 end
-
