@@ -1,62 +1,69 @@
 <div id="<%= dom_id numerology %>">
-  <p class="my-5">
-    <strong class="block font-medium mb-1"><%= numerology.name %></strong>
-  </p>
+  <h1 class="font-bold text-4xl"><%= numerology.name %></h1>
 
   <p class="my-5">
     <%= svg.html_safe %>
   </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">DŻ: </strong>
-    <%= numerology_data[:life_path][0] %>
-    .
-    <%= numerology_data[:incarnation_cross][0] %>
-  </p>
+  <div class="grid grid-cols-3 gap-4 my-5">
+    <p>
+      <strong class="block font-medium mb-1">DŻ: </strong>
+      <%= numerology_data[:life_path][0] %>
+      .
+      <%= numerology_data[:incarnation_cross][0] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1">PWS: </strong>
+      <%= numerology_data[:full_shaman_age][0] %>
+      .
+      <%= numerology_data[:full_shaman_age][1] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1">WLD: </strong>
+      <%= numerology_data[:full_gift_number][0] %>
+      .
+      <%= numerology_data[:full_gift_number_negative][0] %>
+    </p>
+  </div>
 
   <p class="my-5">
-    <strong class="block font-medium mb-1">PWS: </strong>
-    <%= numerology_data[:full_shaman_age][0] %>
-    .
-    <%= numerology_data[:full_shaman_age][1] %>
+    <strong class="block font-medium mb-1">Klasyczna</strong>
   </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">WLD: </strong>
-    <%= numerology_data[:full_gift_number][0] %>
-    .
-    <%= numerology_data[:full_gift_number_negative][0] %>
-  </p>
+  <div class="grid grid-cols-3 gap-4 my-5">
+    <p>
+      <strong class="block font-medium mb-1">LD: </strong>
+      <%= numerology_data[:classic_numerology][:soul] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1">LO: </strong>
+      <%= numerology_data[:classic_numerology][:personality] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1"> LE: </strong>
+      <%= numerology_data[:classic_numerology][:expression] %>
+    </p>
+  </div>
 
   <p class="my-5">
-    <strong class="block font-medium mb-1">Klasyczna LD: </strong>
-    <%= numerology_data[:classic_numerology][:soul] %>
+    <strong class="block font-medium mb-1">Chaldejska</strong>
   </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Klasyczna LO: </strong>
-    <%= numerology_data[:classic_numerology][:personality] %>
-  </p>
-
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Klasyczna LE: </strong>
-    <%= numerology_data[:classic_numerology][:expression] %>
-  </p>
-
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Chaldejska LD: </strong>
-    <%= numerology_data[:chaldean_numerology][:soul] %>
-  </p>
-
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Chaldejska LO: </strong>
-    <%= numerology_data[:chaldean_numerology][:personality] %>
-  </p>
-
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Chaldejska LE: </strong>
-    <%= numerology_data[:chaldean_numerology][:expression] %>
-  </p>
+  <div class="grid grid-cols-3 gap-4 my-5">
+    <p>
+      <strong class="block font-medium mb-1">LD: </strong>
+      <%= numerology_data[:chaldean_numerology][:soul] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1">LO: </strong>
+      <%= numerology_data[:chaldean_numerology][:personality] %>
+    </p>
+    <p>
+      <strong class="block font-medium mb-1"> LE: </strong>
+      <%= numerology_data[:chaldean_numerology][:expression] %>
+    </p>
+  </div>
+</div>
 
   <% if action_name != "show" %>
     <%= link_to "Show this numerology", numerology, class: "rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
