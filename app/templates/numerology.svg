@@ -1,79 +1,89 @@
 <svg width="400" height="350" viewBox="0 0 400 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text {
+      fill: black;
+      font-family: "Iowan Old Style";
+      font-size: 20px;
+    }
+    .large-text {
+      font-size: 48px;
+    }
+  </style>
+  
   <g>
     <g>
-      <text id="year" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="143.562" y="191.969">8888</tspan></text>
-      <text fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="129.32" y="191.969">.</tspan></text>
-      <text id="month" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="75.2812" y="191.969">88</tspan></text>
-      <text fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="61.3203" y="191.969">.</tspan></text>
-      <text id="day" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="7.28125" y="191.969">88</tspan></text>
+      <text id="year" class="large-text"><tspan x="144" y="192">8888</tspan></text>
+      <text class="large-text"><tspan x="129" y="192">.</tspan></text>
+      <text id="month" class="large-text"><tspan x="75" y="192">88</tspan></text>
+      <text class="large-text"><tspan x="61" y="192">.</tspan></text>
+      <text id="day" class="large-text"><tspan x="7" y="192">88</tspan></text>
     </g>
 
     <g>
-      <text id="minutes" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="338.281" y="191.969">88</tspan></text>
-      <text fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="324.32" y="191.969">:</tspan></text>
-      <text id="hour" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="48" letter-spacing="0em"><tspan x="270.281" y="191.969">88</tspan></text>
+      <text id="minutes" class="large-text"><tspan x="338" y="192">88</tspan></text>
+      <text class="large-text"><tspan x="324" y="192">:</tspan></text>
+      <text id="hour" class="large-text"><tspan x="270" y="192">88</tspan></text>
     </g>
   </g>
 
 
   <g>
-    <text id="incarnation_key_negative" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="56.3672" y="226.07">88</tspan></text>
-    <text id="incarnation_key" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="57.3672" y="138.07">88</tspan></text>
+    <text id="incarnation_key_negative"><tspan x="56" y="226">88</tspan></text>
+    <text id="incarnation_key"><tspan x="57" y="138">88</tspan></text>
   </g>
 
 
   <g>
-    <text id="soul_cycle_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="256.367" y="33.0703">88</tspan></text>
+    <text id="soul_cycle_4"><tspan x="256" y="33">88</tspan></text>
 
     <g>
-      <text id="soul_cycle_3_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="323.367" y="68.0703">88</tspan></text>
-      <text id="soul_cycle_3_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="189.367" y="68.0703">88</tspan></text>
+      <text id="soul_cycle_3_2"><tspan x="323" y="68">88</tspan></text>
+      <text id="soul_cycle_3_1"><tspan x="189" y="68">88</tspan></text>
     </g>
 
     <g>
-      <text id="soul_cycle_2_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="354.367" y="103.07">88</tspan></text>
-      <text id="soul_cycle_2_3" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="286.367" y="103.07">88</tspan></text>
-      <text id="soul_cycle_2_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="213.367" y="103.07">88</tspan></text>
-      <text id="soul_cycle_2_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="159.367" y="103.07">88</tspan></text>
+      <text id="soul_cycle_2_4"><tspan x="354" y="103">88</tspan></text>
+      <text id="soul_cycle_2_3"><tspan x="286" y="103">88</tspan></text>
+      <text id="soul_cycle_2_2"><tspan x="213" y="103">88</tspan></text>
+      <text id="soul_cycle_2_1"><tspan x="159" y="103">88</tspan></text>
     </g>
 
     <g>
-      <text id="soul_cycle_1_8" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="367.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_7" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="340.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_6" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="299.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_5" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="272.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="226.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_3" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="199.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="172.367" y="138.07">88</tspan></text>
-      <text id="soul_cycle_1_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="145.367" y="138.07">88</tspan></text>
+      <text id="soul_cycle_1_8"><tspan x="367" y="138">88</tspan></text>
+      <text id="soul_cycle_1_7"><tspan x="340" y="138">88</tspan></text>
+      <text id="soul_cycle_1_6"><tspan x="299" y="138">88</tspan></text>
+      <text id="soul_cycle_1_5"><tspan x="272" y="138">88</tspan></text>
+      <text id="soul_cycle_1_4"><tspan x="226" y="138">88</tspan></text>
+      <text id="soul_cycle_1_3"><tspan x="199" y="138">88</tspan></text>
+      <text id="soul_cycle_1_2"><tspan x="172" y="138">88</tspan></text>
+      <text id="soul_cycle_1_1"><tspan x="145" y="138">88</tspan></text>
     </g>
   </g>
 
-
   <g>
-    <text id="family_cycle_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="256.367" y="331.07">88</tspan></text>
+    <text id="family_cycle_4"><tspan x="256" y="331">88</tspan></text>
 
     <g>
-      <text id="family_cycle_3_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="323.367" y="296.07">88</tspan></text>
-      <text id="family_cycle_3_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="189.367" y="296.07">88</tspan></text>
+      <text id="family_cycle_3_2"><tspan x="323" y="296">88</tspan></text>
+      <text id="family_cycle_3_1"><tspan x="189" y="296">88</tspan></text>
     </g>
 
     <g>
-      <text id="family_cycle_2_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="354.367" y="261.07">88</tspan></text>
-      <text id="family_cycle_2_3" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="286.367" y="261.07">88</tspan></text>
-      <text id="family_cycle_2_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="213.367" y="261.07">88</tspan></text>
-      <text id="family_cycle_2_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="159.367" y="261.07">88</tspan></text>
+      <text id="family_cycle_2_4"><tspan x="354" y="261">88</tspan></text>
+      <text id="family_cycle_2_3"><tspan x="286" y="261">88</tspan></text>
+      <text id="family_cycle_2_2"><tspan x="213" y="261">88</tspan></text>
+      <text id="family_cycle_2_1"><tspan x="159" y="261">88</tspan></text>
     </g>
 
     <g>
-      <text id="family_cycle_1_8" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="367.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_7" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="340.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_6" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="299.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_5" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="272.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_4" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="226.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_3" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="199.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_2" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="172.367" y="226.07">88</tspan></text>
-      <text id="family_cycle_1_1" fill="black" xml:space="preserve" style="white-space: pre" font-family="Iowan Old Style" font-size="20" letter-spacing="0em"><tspan x="145.367" y="226.07">88</tspan></text>
+      <text id="family_cycle_1_8"><tspan x="367" y="226">88</tspan></text>
+      <text id="family_cycle_1_7"><tspan x="340" y="226">88</tspan></text>
+      <text id="family_cycle_1_6"><tspan x="299" y="226">88</tspan></text>
+      <text id="family_cycle_1_5"><tspan x="272" y="226">88</tspan></text>
+      <text id="family_cycle_1_4"><tspan x="226" y="226">88</tspan></text>
+      <text id="family_cycle_1_3"><tspan x="199" y="226">88</tspan></text>
+      <text id="family_cycle_1_2"><tspan x="172" y="226">88</tspan></text>
+      <text id="family_cycle_1_1"><tspan x="145" y="226">88</tspan></text>
     </g>
   </g>  
 </svg>
