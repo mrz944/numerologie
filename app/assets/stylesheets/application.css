@@ -13,3 +13,70 @@
  *= require_tree .
  *= require_self
  */
+
+ @font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-BoldItalic.woff2') format('woff2'),
+      url('IowanOldStyle-BoldItalic.woff') format('woff');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-Italic.woff2') format('woff2'),
+      url('IowanOldStyle-Italic.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-Bold.woff2') format('woff2'),
+      url('IowanOldStyle-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-Titling.woff2') format('woff2'),
+      url('IowanOldStyle-Titling.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-BlackItalic.woff2') format('woff2'),
+      url('IowanOldStyle-BlackItalic.woff') format('woff');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-Black.woff2') format('woff2'),
+      url('IowanOldStyle-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Iowan Old Style';
+  src: url('IowanOldStyle-Roman.woff2') format('woff2'),
+      url('IowanOldStyle-Roman.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Iowan Old Style', sans-serif;
+}
