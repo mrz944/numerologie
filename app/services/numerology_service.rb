@@ -59,84 +59,47 @@ class NumerologyService
     number.to_s.chars.map(&:to_i).sum
   end
 
-  # TODO: refactor calculate_soul_cycles and calculate_family_cycles
-  def calculate_soul_cycles
+  def calculate_cycles(cycle_type)
     full_date = @datetime.strftime('%d%m%Y%H%M')
 
-    # 19.07.2023 po konsultacji z Marcinem
-    # incarnation_key = datetime.strftime('%d%m').to_i
-    # incarnation_key = reduce([incarnation_key]).last
-    incarnation_key = @datetime.strftime('%d%m').split('').map(&:to_i).sum
-    incarnation_key = reduce([incarnation_key]).first
-
     first_cycles = []
-    first_cycles[0] = incarnation_key + full_date[4].to_i
+    first_cycles[0] = (cycle_type == :soul ? incarnation_key.first : soul_cycles[0][0]) + full_date[4].to_i
     (1..7).each do |i|
-      # 19.07.2023 po konsultacji z Marcinem
-      # first_cycles[i] = full_date[4+i].to_i == 0 ? 0 : first_cycles[i-1] + full_date[4+i].to_i
-      first_cycles[i] = first_cycles[i-1] + full_date[4+i].to_i
+      first_cycles[i] = (cycle_type == :soul ? first_cycles[i-1] : soul_cycles[0][i]) + full_date[4+i].to_i
     end
 
-    second_cycels = []
-    (0..3).each do |i|
-      second_cycels[i] = first_cycles[i*2] + first_cycles[i*2+1] 
-    end
-
-    third_cycles = []
-    (0..1).each do |i|
-      third_cycles[i] = second_cycels[i*2] + second_cycels[i*2+1] 
-    end
-
+    second_cycles = calculate_sub_cycles(first_cycles, 0..3)
+    third_cycles = calculate_sub_cycles(second_cycles, 0..1)
     fourth_cycle = third_cycles[0] + third_cycles[1]
 
-    [first_cycles, second_cycels, third_cycles, fourth_cycle]
+    [first_cycles, second_cycles, third_cycles, fourth_cycle]
   end
 
-  def calculate_family_cycles
-    full_date = @datetime.strftime('%d%m%Y%H%M')
-
-    first_cycles = []
-    (0..7).each do |i|
-      first_cycles[i] = soul_cycles[0][i] + full_date[4+i].to_i
-      # TODO: check if zeros
-      # first_cycles[i] = full_date[4+i].to_i == 0 ? 0 : soul_cycles[0][i] + full_date[4+i].to_i
+  def calculate_sub_cycles(cycles, range)
+    sub_cycles = []
+    range.each do |i|
+      sub_cycles[i] = cycles[i*2] + cycles[i*2+1] 
     end
-
-    second_cycels = []
-    (0..3).each do |i|
-      second_cycels[i] = first_cycles[i*2] + first_cycles[i*2+1] 
-    end
-
-    third_cycles = []
-    (0..1).each do |i|
-      third_cycles[i] = second_cycels[i*2] + second_cycels[i*2+1] 
-    end
-
-    fourth_cycle = third_cycles[0] + third_cycles[1]
-
-    [first_cycles, second_cycels, third_cycles, fourth_cycle]
+    sub_cycles
   end
 
   def calculate_turning_points
-    life_path = @datetime.strftime('%d%m%Y').split('').map(&:to_i).sum
-    life_path = reduce([life_path])
-
     turning_points = []
     turning_points[0] = {
       age: 0,
-      vibration: reduce([@datetime.strftime('%d%m').split('').map(&:to_i).sum]) # suma dnia i miesiace
+      vibration: reduce([sum_digits(@datetime.strftime('%d%m'))])
     }
     turning_points[1] = {
       age: 36 - life_path.last,
-      vibration: reduce([@datetime.strftime('%d%Y').split('').map(&:to_i).sum]) # suma dnia i roku
+      vibration: reduce([sum_digits(@datetime.strftime('%d%Y'))])
     }
     turning_points[2] = {
       age: turning_points[1][:age] + 9,
-      vibration: reduce([(turning_points[0][:vibration].first + turning_points[1][:vibration].first)]) # suma 1. i 2. punktu
+      vibration: reduce([(turning_points[0][:vibration].first + turning_points[1][:vibration].first)])
     }
     turning_points[3] = {
       age: turning_points[2][:age] + 9,
-      vibration: reduce([@datetime.strftime('%m%Y').split('').map(&:to_i).sum]) # suma miesiaca i roku
+      vibration: reduce([sum_digits(@datetime.strftime('%m%Y'))])
     }
 
     turning_points
@@ -175,11 +138,11 @@ class NumerologyService
   end
 
   def soul_cycles
-    @soul_cycles ||= calculate_soul_cycles
+    @soul_cycles ||= calculate_cycles(:soul)
   end
 
   def family_cycles
-    @family_cycles ||= calculate_family_cycles
+    @family_cycles ||= calculate_cycles(:family)
   end
 
   def gift_number
