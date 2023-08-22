@@ -31,7 +31,7 @@ class NumerologyService
       soul_cycles:               soul_cycles,
       family_cycles:             family_cycles,
       gift_number:               gift_number,
-      gift_conncting_number:     gift_connecting_number,
+      gift_connecting_number:    gift_connecting_number,
       full_gift_number:          full_gift_number,
       full_gift_number_negative: full_gift_number_negative,
       full_shaman_age:           full_shaman_age,
