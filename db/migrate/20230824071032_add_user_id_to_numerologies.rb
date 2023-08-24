@@ -1,0 +1,16 @@
+class AddUserIdToNumerologies < ActiveRecord::Migration[7.0]
+  def up
+    add_reference :numerologies, :user, null: true, foreign_key: true
+
+    # If you want to associate all existing numerologies with a specific user
+    User.reset_column_information
+    user = User.first || User.create!(email: 'default@example.com', password: 'passw0rd123!')
+    Numerology.update_all(user_id: user.id)
+
+    change_column_null :numerologies, :user_id, false
+  end
+
+  def down
+    remove_reference :numerologies, :user, foreign_key: true
+  end
+end

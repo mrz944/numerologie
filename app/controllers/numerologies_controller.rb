@@ -23,7 +23,7 @@ class NumerologiesController < ApplicationController
 
   # POST /numerologies or /numerologies.json
   def create
-    @numerology = Numerology.new(numerology_params)
+    @numerology = current_user.numerologies.build(numerology_params)
 
     respond_to do |format|
       if @numerology.save
