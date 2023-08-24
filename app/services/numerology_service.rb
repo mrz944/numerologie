@@ -117,7 +117,7 @@ class NumerologyService
     {
       soul: reduce([v]),
       personality: reduce([c]),
-      expression: reduce([v + c])
+      goal: reduce([v + c])
     }
   end
 

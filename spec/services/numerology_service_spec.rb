@@ -93,13 +93,13 @@ RSpec.describe NumerologyService do
 
   describe '#classic_numerology' do
     it 'returns the correct classic numerology' do
-      expect(result[:classic_numerology]).to eq({soul: [12, 3], personality: [35, 8], expression: [47, 11]})
+      expect(result[:classic_numerology]).to eq({soul: [12, 3], personality: [35, 8], goal: [47, 11]})
     end
   end
 
   describe '#chaldean_numerology' do
     it 'returns the correct chaldean numerology' do
-      expect(result[:chaldean_numerology]).to eq({soul: [4], personality: [27, 9], expression: [31, 4]})
+      expect(result[:chaldean_numerology]).to eq({soul: [4], personality: [27, 9], goal: [31, 4]})
     end
   end
 end
