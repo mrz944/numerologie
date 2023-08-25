@@ -28,7 +28,7 @@ class NumerologiesController < ApplicationController
 
     respond_to do |format|
       if @numerology.save
-        format.html { redirect_to numerology_url(@numerology), notice: "Numerology was successfully created." }
+        format.html { redirect_to numerology_url(@numerology), notice: "Pomyślnie wykonano obliczenia." }
         format.json { render :show, status: :created, location: @numerology }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -41,7 +41,7 @@ class NumerologiesController < ApplicationController
   def update
     respond_to do |format|
       if @numerology.update(numerology_params)
-        format.html { redirect_to numerology_url(@numerology), notice: "Numerology was successfully updated." }
+        format.html { redirect_to numerology_url(@numerology), notice: "Pomyślnie zaktualizowano obliczenia." }
         format.json { render :show, status: :ok, location: @numerology }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -55,7 +55,7 @@ class NumerologiesController < ApplicationController
     @numerology.destroy
 
     respond_to do |format|
-      format.html { redirect_to numerologies_url, notice: "Numerology was successfully destroyed." }
+      format.html { redirect_to numerologies_url, notice: "Obliczenia zostały usunięte." }
       format.json { head :no_content }
     end
   end
@@ -68,7 +68,7 @@ class NumerologiesController < ApplicationController
 
   def check_ownership
     unless @numerology.user_id == current_user.id
-      redirect_to root_path, alert: 'You do not have access to this resource'
+      redirect_to root_path, alert: 'Nie masz dostępu do tego obliczenia.'
     end
   end
 
