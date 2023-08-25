@@ -6,26 +6,41 @@
   </p>
 
   <div class="grid grid-cols-3 gap-4 my-5">
-    <p>
-      <strong class="block font-medium mb-1">DŻ: </strong>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">DŻ:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Droga życia</p>
+        </div>
+      </div>
       +
       <%= numerology_data[:life_path][0] %>
       .
       <%= numerology_data[:incarnation_cross][0] %>
       -
-    </p>
-    <p>
-      <strong class="block font-medium mb-1">PWS: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">PWS:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Pełny wiek szamański</p>
+        </div>
+      </div>
       <%= numerology_data[:full_shaman_age][0] %>
       .
       <%= numerology_data[:full_shaman_age][1] %>
-    </p>
-    <p>
-      <strong class="block font-medium mb-1">WLD: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">WLD:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Wielka liczba daru</p>
+        </div>
+      </div>
       <%= numerology_data[:full_gift_number][0] %>
       .
       <%= numerology_data[:full_gift_number_negative][0] %>
-    </p>
+    </div>
   </div>
 
   <p class="my-5">
@@ -33,18 +48,33 @@
   </p>
 
   <div class="grid grid-cols-3 gap-4 my-5">
-    <p>
-      <strong class="block font-medium mb-1">LD: </strong>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LD:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba duszy</p>
+        </div>
+      </div>
       <%= numerology_data[:classic_numerology][:soul] %>
-    </p>
-    <p>
-      <strong class="block font-medium mb-1">LO: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LO:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba osobowości</p>
+        </div>
+      </div>
       <%= numerology_data[:classic_numerology][:personality] %>
-    </p>
-    <p>
-      <strong class="block font-medium mb-1"> LC: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LC:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba celu</p>
+        </div>
+      </div>
       <%= numerology_data[:classic_numerology][:goal] %>
-    </p>
+    </div>
   </div>
 
   <p class="my-5">
@@ -52,18 +82,33 @@
   </p>
 
   <div class="grid grid-cols-3 gap-4 my-5">
-    <p>
-      <strong class="block font-medium mb-1">LD: </strong>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LD:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba duszy</p>
+        </div>
+      </div>
       <%= numerology_data[:chaldean_numerology][:soul] %>
-    </p>
-    <p>
-      <strong class="block font-medium mb-1">LO: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LO:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba osobowości</p>
+        </div>
+      </div>
       <%= numerology_data[:chaldean_numerology][:personality] %>
-    </p>
-    <p>
-      <strong class="block font-medium mb-1"> LC: </strong>
+    </div>
+    <div>
+      <div class="relative group">
+        <strong class="block font-medium mb-1">LC:</strong>
+        <div class="absolute left-0 z-10 hidden mt-1 whitespace-no-wrap group-hover:block">
+          <p class="px-2 py-1 text-sm text-white bg-black rounded">Liczba celu</p>
+        </div>
+      </div>
       <%= numerology_data[:chaldean_numerology][:goal] %>
-    </p>
+    </div>
   </div>
 </div>
 
