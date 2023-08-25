@@ -1,5 +1,6 @@
 class NumerologiesController < ApplicationController
-  before_action :set_numerology, only: %i[ show edit update destroy ]
+  before_action :set_numerology, only: [:show, :edit, :update, :destroy]
+  before_action :check_ownership, only: [:show, :edit, :update, :destroy]
 
   # GET /numerologies or /numerologies.json
   def index
@@ -60,13 +61,18 @@ class NumerologiesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_numerology
-      @numerology = Numerology.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def numerology_params
-      params.require(:numerology).permit(:name, :datetime)
+  def set_numerology
+    @numerology = Numerology.find(params[:id])
+  end
+
+  def check_ownership
+    unless @numerology.user_id == current_user.id
+      redirect_to root_path, alert: 'You do not have access to this resource'
     end
+  end
+
+  def numerology_params
+    params.require(:numerology).permit(:name, :datetime)
+  end
 end
