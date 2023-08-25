@@ -11,7 +11,21 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <header class="container mx-auto mt-20 flex justify-center items-center">
+      <div class="logo-animated">
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-1' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-2' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-3' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-4' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-5' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-6' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-7' %>
+        <%= image_tag 'animated_logo/logo_1.svg', class: 'logo-anim-8' %>
+        <%= image_tag 'animated_logo/logo_h.svg' %>
+      </div>
+    </header>
+    
+    <main class="container mx-auto mt-8 px-5 flex">
       <%= yield %>
     </main>
   </body>

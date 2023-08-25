@@ -87,3 +87,77 @@ body {
 input {
   color: #715BC7;
 }
+
+/* ANIMATED LOGO */
+
+.logo-animated {
+  width: 128px;
+  height: 128px;
+}
+
+.logo-animated img {
+  position: absolute;
+  width: 128px;
+}
+
+@keyframes spin-right { 
+  100% { 
+    transform:rotate(360deg);
+  } 
+}
+
+@keyframes spin-left { 
+  100% { 
+    transform:rotate(-360deg); 
+  } 
+}
+
+/* $animation-times: 144s, 72s, 36s, 36s, 72s, 144s, 288s, 288s;
+$rotation-degrees: 0deg, 45deg, 90deg, 135deg, 180deg, 225deg, 270deg, 315deg;
+
+@for $i from 1 through length($animation-times) {
+  .logo-anim-#{$i} {
+    transform: rotate(nth($rotation-degrees, $i));
+    animation: nth($animation-times, $i) linear infinite;
+    animation-name: if($i % 2 == 0, spin-left, spin-right);
+  }
+} */
+
+.logo-anim-1 {
+  animation:spin-right 144s linear infinite;
+}
+
+.logo-anim-2 {
+  transform:rotate(45deg);
+  animation:spin-left 72s linear infinite;
+}
+
+.logo-anim-3 {
+  transform:rotate(90deg);
+  animation:spin-right 36s linear infinite;
+}
+
+.logo-anim-4 {
+  transform:rotate(135deg);
+  animation:spin-left 36s linear infinite;
+}
+
+.logo-anim-5 {
+  transform:rotate(180deg);
+  animation:spin-right 72s linear infinite;
+}
+
+.logo-anim-6 {
+  transform:rotate(225deg);
+  animation:spin-left 144s linear infinite;
+}
+
+.logo-anim-7 {
+  transform:rotate(270deg);
+  animation:spin-left 288s linear infinite;
+}
+
+.logo-anim-8 {
+  transform:rotate(315deg);
+  animation:spin-left 288s linear infinite;
+}
