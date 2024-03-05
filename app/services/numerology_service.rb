@@ -15,9 +15,10 @@ class NumerologyService
       y: 1
     }.freeze
 
-  def initialize(name, datetime)
+  def initialize(name, datetime, graph_type=:primal_matrix)
     @name = name
     @datetime = datetime
+    @graph_type = graph_type
   end
 
   def call
@@ -63,9 +64,18 @@ class NumerologyService
     full_date = @datetime.strftime('%d%m%Y%H%M')
 
     first_cycles = []
-    first_cycles[0] = (cycle_type == :soul ? incarnation_key.first : soul_cycles[0][0]) + full_date[4].to_i
-    (1..7).each do |i|
-      first_cycles[i] = (cycle_type == :soul ? first_cycles[i-1] : soul_cycles[0][i]) + full_date[4+i].to_i
+
+    case @graph_type
+    when :primal_matrix # pierwotna matryca stworzenia
+      first_cycles[0] = (cycle_type == :soul ? incarnation_key.first : incarnation_key_negative.first) + full_date[4].to_i
+      (1..7).each do |i|
+        first_cycles[i] = first_cycles[i-1] + full_date[4+i].to_i
+      end
+    when :circle_mechanics # mechanika kola
+      first_cycles[0] = (cycle_type == :soul ? incarnation_key.first : soul_cycles[0][0]) + full_date[4].to_i
+      (1..7).each do |i|
+        first_cycles[i] = (cycle_type == :soul ? first_cycles[i-1] : soul_cycles[0][i]) + full_date[4+i].to_i
+      end
     end
 
     second_cycles = calculate_sub_cycles(first_cycles, 0..3)
@@ -173,3 +183,11 @@ class NumerologyService
     @turning_points ||= calculate_turning_points
   end
 end
+
+
+# zmieniamy incarnation cross na  "aspekt ujemny drogi zycia"
+# incarnation_key_negative + cyfry roku 
+# 10 + 1 + 9 + 9 + 4 = 33
+
+#PWS - zupełnie coś innego
+# to co do tej pory doj

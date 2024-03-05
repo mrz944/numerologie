@@ -9,7 +9,7 @@ class NumerologiesController < ApplicationController
 
   # GET /numerologies/1 or /numerologies/1.json
   def show
-    @numerology_data = NumerologyService.new(@numerology.name, @numerology.datetime).call
+    @numerology_data = NumerologyService.new(@numerology.name, @numerology.datetime, :primal_matrix).call
     @svg = SvgGeneratorService.new(@numerology_data).call
   end
 
