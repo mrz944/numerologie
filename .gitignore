@@ -34,3 +34,13 @@
 !/app/assets/builds/.keep
 
 .DS_Store
+
+# Lokalne, prywatne dane startowe (prawdziwe konta użytkowników)
+/db/seeds.local.rb
+
+# Zmienne środowiskowe (wzór: .env.example)
+/.env*
+!/.env.example
+
+# Konfiguracja wdrożenia na Fly.io (wzór: fly.toml.example)
+/fly.toml

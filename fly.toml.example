@@ -1,9 +1,11 @@
-# fly.toml app configuration file generated for numerologie on 2023-08-17T09:11:52+02:00
+# Wzór konfiguracji Fly.io. Skopiuj do fly.toml (jest w .gitignore) i podmień nazwę aplikacji:
+#   cp fly.toml.example fly.toml
+# Sekrety ustawia się poza plikiem: fly secrets set RAILS_MASTER_KEY=... SENTRY_DSN=...
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = "numerologie"
+app = "twoja-nazwa-aplikacji"
 primary_region = "waw"
 console_command = "/rails/bin/rails console"
 
