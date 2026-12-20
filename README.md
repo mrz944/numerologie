@@ -100,6 +100,98 @@ The project uses Polish names for the indicators. The English names below are tr
 
 The service also knows a second diagram layout, `:circle_mechanics` ("mechanika koła", wheel mechanics), but the app always uses `:primal_matrix` ("pierwotna matryca stworzenia", primal matrix of creation).
 
+### Calculation graph
+
+The order of calculations in `NumerologyService#call`: from the date of birth, through intermediate values, to the results shown in the app. The numbers in the nodes are the example from the test (14.04.1994, 18:50), and `32 → 5` shows the successive reduction steps.
+
+- **blue** – results shown in the app (DŻ, PWS, WLD, diagram),
+- **white, dashed** – intermediate values, or values calculated but not displayed,
+- **yellow** – input used only by the alternative "personal day" mode (dotted line: replaces the default formula).
+
+```mermaid
+flowchart TD
+    subgraph WE["Inputs · example: 14.04.1994, 18:50"]
+        D["Date and time of birth<br/>DD.MM.YYYY HH:MM"]
+        P["Personal day date<br/>alternative mode only"]
+    end
+
+    D --> GCN["<b>gift_connecting_number</b><br/>YY<br/>94 → 13 → 4"]
+    D --> DN["<b>destiny_number</b><br/>Σ digits of YYYY<br/>23 → 5"]
+    D --> LP["<b>life_path</b> · DŻ<br/>Σ digits of DDMMYYYY<br/>32 → 5"]
+    D --> IK["<b>incarnation_key</b><br/>Σ digits of DDMM<br/>9"]
+    D --> IKN["<b>incarnation_key_negative</b><br/>|DD − MM|<br/>10"]
+    P -. "dzien_osobisty" .-> IK
+    P -. "dzien_osobisty" .-> IKN
+
+    LP --> TP["<b>turning_points</b><br/>4 turning points<br/>ages 0, 31, 40, 49"]
+    LP --> IC["<b>incarnation_cross</b><br/>second number of DŻ<br/>DŻ − IK = 23 → 5"]
+    IK --> IC
+    IK --> SC["<b>soul_cycles</b> · diagram<br/>IK + digits YYYYHHMM<br/>8 → 4 → 2 → 1<br/>S4 = 255"]
+    IKN --> FC["<b>family_cycles</b> · diagram<br/>IKN + digits YYYYHHMM<br/>8 → 4 → 2 → 1<br/>F4 = 263"]
+
+    SC --> GN["<b>gift_number</b><br/>last level-1 cycle<br/>46 → 10 → 1"]
+    SC --> PWS["<b>full_shaman_age</b> · PWS<br/>|S4 − F4| and S4 + F4<br/>8 and 518"]
+    FC --> PWS
+
+    GCN --> FGN["<b>full_gift_number</b> · WLD<br/>GCN + GN<br/>140 → 5"]
+    GN --> FGN
+    GCN --> FGNN["<b>full_gift_number_negative</b><br/>WLD · |GCN − GN|<br/>48 → 12 → 3"]
+    GN --> FGNN
+
+    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef shown fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef hidden fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#4b5563
+    classDef alt fill:#fef3c7,stroke:#d97706,stroke-dasharray:4 3,color:#111827
+    class D input
+    class P alt
+    class LP,SC,FC,FGN,FGNN,PWS,IC shown
+    class IK,IKN,DN,GCN,GN,TP hidden
+    style WE fill:#fafafa,stroke:#d1d5db,color:#111827
+```
+
+**Cycle pyramid.** Soul cycles and family cycles are calculated the same way; only the starting value differs (`incarnation_key` or `incarnation_key_negative`). On level 1, the successive digits of the year, hour and minute (`YYYYHHMM`) are added to the starting value as a running total. Each next level sums adjacent pairs. These 15 numbers fill the SVG diagram fields (`soul_cycle_1_1` … `soul_cycle_4`). Example for soul cycles:
+
+```mermaid
+flowchart TD
+    subgraph L1["Level 1: 9 + successive digits 1 9 9 4 · 1 8 · 5 0, running total"]
+        A1["10"]
+        A2["19"]
+        A3["28"]
+        A4["32"]
+        A5["33"]
+        A6["41"]
+        A7["46"]
+        A8["46"]
+    end
+    A1 & A2 --> B1["29"]
+    A3 & A4 --> B2["60"]
+    A5 & A6 --> B3["74"]
+    A7 & A8 --> B4["92"]
+    B1 & B2 --> C1["89"]
+    B3 & B4 --> C2["166"]
+    C1 & C2 --> D1["255<br/>level 4 (S4)"]
+```
+
+**Name numerology.** Every letter has a value from the classic table (`CLASSIC_NUMEROLOGY_MAP`) or the Chaldean table (`CHALDEAN_NUMEROLOGY_MAP`). Both tables only cover the letters a–z, which is why Polish characters cause an error (see [To do and to improve](#to-do-and-to-improve)). Example for the name from the test:
+
+```mermaid
+flowchart LR
+    N["First and last name<br/>lowercase, no spaces<br/>a–z only"] --> V["vowels<br/>a e i o u"]
+    N --> C["consonants<br/>all other letters, incl. y"]
+    V --> LD["<b>LD</b> · soul number<br/>classic 12 → 3<br/>Chaldean 4"]
+    V --> LC["<b>LC</b> · goal number<br/>classic 47 → 11<br/>Chaldean 31 → 4"]
+    C --> LC
+    C --> LO["<b>LO</b> · personality number<br/>classic 35 → 8<br/>Chaldean 27 → 9"]
+
+    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef shown fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef hidden fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#4b5563
+    class N input
+    class V,C hidden
+    class LD,LO,LC shown
+```
+
+
 ## Work in progress: "personal day" mode
 
 Work on an **alternative** calculation mode started in July 2025. It is in the repository, but treat it as experimental. Comments marked `ALTERNATYWA` (alternative) point to it in the code.

@@ -98,6 +98,98 @@ Podstawowa operacja to **redukcja**: sumowanie cyfr liczby, aż wynik spadnie po
 
 Serwis zna też drugi układ diagramu, `:circle_mechanics` („mechanika koła”), ale aplikacja zawsze używa `:primal_matrix` („pierwotna matryca stworzenia”).
 
+### Graf obliczeń
+
+Kolejność obliczeń w `NumerologyService#call`: od daty urodzenia, przez wartości pośrednie, do wyników pokazywanych w aplikacji. Liczby w węzłach to przykład z testu (14.04.1994, 18:50), a zapis `32 → 5` oznacza kolejne kroki redukcji.
+
+- **niebieskie** – wyniki pokazywane w aplikacji (DŻ, PWS, WLD, diagram),
+- **białe, przerywane** – wartości pośrednie albo liczone, ale niewyświetlane,
+- **żółte** – dane tylko dla alternatywnego trybu „dzień osobisty” (linia kropkowana: zastępuje wzór domyślny).
+
+```mermaid
+flowchart TD
+    subgraph WE["Dane wejściowe · przykład: 14.04.1994, 18:50"]
+        D["Data i godzina urodzenia<br/>DD.MM.RRRR GG:MM"]
+        P["Data dnia osobistego<br/>tylko tryb alternatywny"]
+    end
+
+    D --> GCN["<b>gift_connecting_number</b><br/>RR<br/>94 → 13 → 4"]
+    D --> DN["<b>destiny_number</b><br/>Σ cyfr RRRR<br/>23 → 5"]
+    D --> LP["<b>life_path</b> · DŻ<br/>Σ cyfr DDMMRRRR<br/>32 → 5"]
+    D --> IK["<b>incarnation_key</b><br/>Σ cyfr DDMM<br/>9"]
+    D --> IKN["<b>incarnation_key_negative</b><br/>|DD − MM|<br/>10"]
+    P -. "dzien_osobisty" .-> IK
+    P -. "dzien_osobisty" .-> IKN
+
+    LP --> TP["<b>turning_points</b><br/>4 punkty zwrotne<br/>wiek 0, 31, 40, 49"]
+    LP --> IC["<b>incarnation_cross</b><br/>druga liczba DŻ<br/>DŻ − IK = 23 → 5"]
+    IK --> IC
+    IK --> SC["<b>soul_cycles</b> · diagram<br/>IK + cyfry RRRRGGMM<br/>8 → 4 → 2 → 1<br/>S4 = 255"]
+    IKN --> FC["<b>family_cycles</b> · diagram<br/>IKN + cyfry RRRRGGMM<br/>8 → 4 → 2 → 1<br/>F4 = 263"]
+
+    SC --> GN["<b>gift_number</b><br/>ostatni cykl I poziomu<br/>46 → 10 → 1"]
+    SC --> PWS["<b>full_shaman_age</b> · PWS<br/>|S4 − F4| i S4 + F4<br/>8 i 518"]
+    FC --> PWS
+
+    GCN --> FGN["<b>full_gift_number</b> · WLD<br/>GCN + GN<br/>140 → 5"]
+    GN --> FGN
+    GCN --> FGNN["<b>full_gift_number_negative</b><br/>WLD · |GCN − GN|<br/>48 → 12 → 3"]
+    GN --> FGNN
+
+    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef shown fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef hidden fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#4b5563
+    classDef alt fill:#fef3c7,stroke:#d97706,stroke-dasharray:4 3,color:#111827
+    class D input
+    class P alt
+    class LP,SC,FC,FGN,FGNN,PWS,IC shown
+    class IK,IKN,DN,GCN,GN,TP hidden
+    style WE fill:#fafafa,stroke:#d1d5db,color:#111827
+```
+
+**Piramida cykli.** Cykle duszy i cykle rodowe liczy się tak samo, różnią się tylko punktem startu (`incarnation_key` albo `incarnation_key_negative`). Na I poziomie do wartości startowej dodaje się narastająco kolejne cyfry roku, godziny i minuty (`RRRRGGMM`). Na każdym kolejnym poziomie sumuje się sąsiednie pary. Te 15 liczb trafia do pól diagramu SVG (`soul_cycle_1_1` … `soul_cycle_4`). Przykład dla cykli duszy:
+
+```mermaid
+flowchart TD
+    subgraph L1["I poziom: 9 + kolejne cyfry 1 9 9 4 · 1 8 · 5 0, narastająco"]
+        A1["10"]
+        A2["19"]
+        A3["28"]
+        A4["32"]
+        A5["33"]
+        A6["41"]
+        A7["46"]
+        A8["46"]
+    end
+    A1 & A2 --> B1["29"]
+    A3 & A4 --> B2["60"]
+    A5 & A6 --> B3["74"]
+    A7 & A8 --> B4["92"]
+    B1 & B2 --> C1["89"]
+    B3 & B4 --> C2["166"]
+    C1 & C2 --> D1["255<br/>IV poziom (S4)"]
+```
+
+**Numerologia imienia.** Każda litera ma wartość z tabeli klasycznej (`CLASSIC_NUMEROLOGY_MAP`) albo chaldejskiej (`CHALDEAN_NUMEROLOGY_MAP`). Obie tabele znają tylko litery a–z, dlatego polskie znaki powodują błąd (zob. [Do wdrożenia i poprawy](#do-wdrożenia-i-poprawy)). Przykład dla imienia z testu:
+
+```mermaid
+flowchart LR
+    N["Imię i nazwisko<br/>małe litery, bez spacji<br/>tylko a–z"] --> V["samogłoski<br/>a e i o u"]
+    N --> C["spółgłoski<br/>pozostałe litery, także y"]
+    V --> LD["<b>LD</b> · liczba duszy<br/>klas. 12 → 3<br/>chald. 4"]
+    V --> LC["<b>LC</b> · liczba celu<br/>klas. 47 → 11<br/>chald. 31 → 4"]
+    C --> LC
+    C --> LO["<b>LO</b> · liczba osobowości<br/>klas. 35 → 8<br/>chald. 27 → 9"]
+
+    classDef input fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef shown fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef hidden fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#4b5563
+    class N input
+    class V,C hidden
+    class LD,LO,LC shown
+```
+
+
 ## Prace w toku: tryb „dzień osobisty”
 
 W lipcu 2025 zaczęły się prace nad **alternatywnym** trybem obliczeń. Jest w repozytorium, ale traktuj go jako eksperymentalny. W kodzie oznaczają go komentarze `ALTERNATYWA`.
