@@ -1,10 +1,34 @@
 <div class="w-full">
   <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Numerologies</h1>
-    <%= link_to 'New numerology', new_numerology_path, class: "rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium" %>
+    <h1 class="font-bold text-4xl">Twoje obliczenia</h1>
+    <%= link_to "Nowe obliczenie", new_numerology_path, class: "rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium" %>
   </div>
 
-  <div id="numerologies" class="min-w-full">
-    <%= render @numerologies %>
-  </div>
+  <% if @numerologies.any? %>
+    <table id="numerologies" class="min-w-full mt-8 text-left">
+      <thead>
+        <tr class="border-b">
+          <th class="py-2 pr-4 font-medium">Nazwa</th>
+          <th class="py-2 pr-4 font-medium">Data</th>
+          <th class="py-2 pr-4 font-medium">Tryb obliczeń</th>
+          <th class="py-2"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @numerologies.each do |numerology| %>
+          <tr id="<%= dom_id numerology %>" class="border-b">
+            <td class="py-2 pr-4"><%= numerology.name %></td>
+            <td class="py-2 pr-4"><%= l numerology.datetime, format: "%d.%m.%Y %H:%M" %></td>
+            <td class="py-2 pr-4"><%= numerology.dzien_osobisty? ? "Dzień osobisty" : "Cykl formujący" %></td>
+            <td class="py-2 text-right">
+              <%= link_to "Pokaż", numerology, class: "font-medium" %>
+              <%= link_to "Edytuj", edit_numerology_path(numerology), class: "ml-3 font-medium" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="mt-8">Nie masz jeszcze żadnych obliczeń.</p>
+  <% end %>
 </div>

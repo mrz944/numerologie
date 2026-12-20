@@ -26,7 +26,6 @@ RSpec.describe NumerologyService do
 
   describe '#incarnation_key_negative' do
     it 'returns the correct incarnation key negative' do
-      
       expect(result[:incarnation_key_negative]).to eq([10])
     end
   end
@@ -45,7 +44,7 @@ RSpec.describe NumerologyService do
 
   describe '#family_cycles' do
     it 'returns the correct family cycles' do
-      expect(result[:family_cycles]).to eq([[11, 28, 37, 36, 34, 49, 51, 46], [39, 73, 83, 97], [112, 180], 292])
+      expect(result[:family_cycles]).to eq([[11, 20, 29, 33, 34, 42, 47, 47], [31, 62, 76, 94], [93, 170], 263])
     end
   end
 
@@ -75,7 +74,7 @@ RSpec.describe NumerologyService do
 
   describe '#full_shaman_age' do
     it 'returns the correct full shaman age' do
-      expect(result[:full_shaman_age]).to eq([37, 547])
+      expect(result[:full_shaman_age]).to eq([8, 518])
     end
   end
 
@@ -100,6 +99,81 @@ RSpec.describe NumerologyService do
   describe '#chaldean_numerology' do
     it 'returns the correct chaldean numerology' do
       expect(result[:chaldean_numerology]).to eq({soul: [4], personality: [27, 9], goal: [31, 4]})
+    end
+  end
+
+  # Układ "mechanika koła": cykle rodowe liczone od cykli duszy.
+  # Tak działał domyślny wzór przed zmianą z 5 marca 2024.
+  context 'with :circle_mechanics graph type' do
+    let(:result) { NumerologyService.new(name, datetime, :circle_mechanics).call }
+
+    it 'calculates soul cycles the same way' do
+      expect(result[:soul_cycles]).to eq([[10, 19, 28, 32, 33, 41, 46, 46], [29, 60, 74, 92], [89, 166], 255])
+    end
+
+    it 'calculates family cycles from soul cycles' do
+      expect(result[:family_cycles]).to eq([[11, 28, 37, 36, 34, 49, 51, 46], [39, 73, 83, 97], [112, 180], 292])
+    end
+
+    it 'calculates full shaman age from those cycles' do
+      expect(result[:full_shaman_age]).to eq([37, 547])
+    end
+  end
+
+  describe 'name normalization' do
+    it 'treats Polish letters as their Latin equivalents' do
+      polish = NumerologyService.new('Łukasz Żółć', datetime).call
+      latin = NumerologyService.new('Lukasz Zolc', datetime).call
+
+      expect(polish[:classic_numerology]).to eq(latin[:classic_numerology])
+      expect(polish[:chaldean_numerology]).to eq(latin[:chaldean_numerology])
+    end
+
+    it 'ignores case, spaces, hyphens, digits and punctuation' do
+      messy = NumerologyService.new("  ANNA-maria 2, o'Neil ", datetime).call
+      clean = NumerologyService.new('annamariaoneil', datetime).call
+
+      expect(messy[:classic_numerology]).to eq(clean[:classic_numerology])
+    end
+
+    it 'returns zeros for a name without letters' do
+      expect(NumerologyService.new('123', datetime).call[:classic_numerology])
+        .to eq({ soul: [0], personality: [0], goal: [0] })
+    end
+  end
+
+  # Tryb alternatywny "dzień osobisty" (w toku). Testy opisują OBECNE
+  # zachowanie; wzór czeka na potwierdzenie autora (zob. README).
+  context "with 'dzien_osobisty' calculation mode" do
+    let(:personal_day) { DateTime.new(2025, 9, 29, 10, 0, 0) }
+    let(:result) do
+      NumerologyService.new(name, datetime, :primal_matrix, 'dzien_osobisty', personal_day).call
+    end
+
+    it 'adds the unreduced personal day key to the unreduced birth key' do
+      # 29.09 -> 2+9+0+9 = 20; 14.04 -> 1+4+0+4 = 9; 20 + 9 = 29 -> 11
+      expect(result[:incarnation_key]).to eq([29, 11])
+    end
+
+    it 'takes the negative key only from the personal day date' do
+      expect(result[:incarnation_key_negative]).to eq([20])
+    end
+
+    it 'starts soul cycles from the new key' do
+      expect(result[:soul_cycles][0].first).to eq(29 + 1)
+    end
+
+    it 'does not change values independent of the key' do
+      default = NumerologyService.new(name, datetime).call
+
+      expect(result[:life_path]).to eq(default[:life_path])
+      expect(result[:classic_numerology]).to eq(default[:classic_numerology])
+    end
+
+    it 'falls back to the default formula without a personal day date' do
+      without_date = NumerologyService.new(name, datetime, :primal_matrix, 'dzien_osobisty', nil).call
+
+      expect(without_date[:incarnation_key]).to eq([9])
     end
   end
 end

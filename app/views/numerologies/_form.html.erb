@@ -42,7 +42,8 @@
   </div>
 <% end %>
 
-<%# TODO: DOMContentLoaded nie odpala przy nawigacji Turbo; docelowo kontroler Stimulus. %>
+<%# Aplikacja nie ładuje Turbo (brak importmap/JS w layoucie), więc DOMContentLoaded wystarcza.
+    Po włączeniu Turbo ten skrypt trzeba zastąpić kontrolerem Stimulus. %>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const calculationModeSelect = document.getElementById('calculation_mode_select');

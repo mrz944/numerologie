@@ -1,10 +1,9 @@
 class NumerologiesController < ApplicationController
   before_action :set_numerology, only: [:show, :edit, :update, :destroy]
-  before_action :check_ownership, only: [:show, :edit, :update, :destroy]
 
   # GET /numerologies or /numerologies.json
   def index
-    @numerologies = Numerology.all
+    @numerologies = current_user.numerologies.order(created_at: :desc)
   end
 
   # GET /numerologies/1 or /numerologies/1.json
@@ -68,14 +67,11 @@ class NumerologiesController < ApplicationController
 
   private
 
+  # Szukamy tylko wśród obliczeń zalogowanego użytkownika: cudzy rekord
+  # traktujemy tak samo jak nieistniejący.
   def set_numerology
-    @numerology = Numerology.find(params[:id])
-  end
-
-  def check_ownership
-    unless @numerology.user_id == current_user.id
-      redirect_to root_path, alert: 'Nie masz dostępu do tego obliczenia.'
-    end
+    @numerology = current_user.numerologies.find_by(id: params[:id])
+    redirect_to root_path, alert: 'Nie masz dostępu do tego obliczenia.' unless @numerology
   end
 
   def numerology_params

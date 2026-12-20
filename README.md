@@ -37,6 +37,7 @@ All of the code was written by one author, **Marcin Zadka** ([@mrz944](https://g
 - **Users:** a closed group of people. There is no public registration. Sign-in uses email and password (Devise).
 - **Main flow:** sign in → form (name, date and time, calculation mode) → "Oblicz" (Calculate) button → result page with a diagram and numbers.
 - **The home page** (`/`) is the form for a new calculation. Every result is saved to the database and is visible only to its owner.
+- **A list of one's own calculations** is at `/numerologies`.
 - **A result contains:** a diagram of soul cycles and family cycles, life path (DŻ), full shaman age (PWS), great gift number (WLD), and the soul, personality and goal numbers (LD, LO, LC) in classic and Chaldean numerology.
 
 ## Architecture
@@ -58,10 +59,10 @@ flowchart LR
 | Language and framework | Ruby 3.2.2, Rails 7.0.7 |
 | Database | PostgreSQL; tables `users` and `numerologies` |
 | Authentication | Devise: sign-in and validation only (no registration, no password reset) |
-| Frontend | ERB, Tailwind CSS, Hotwire (Turbo, Stimulus), importmap; Iowan Old Style font |
+| Frontend | ERB, Tailwind CSS; Iowan Old Style font. The Turbo, Stimulus and importmap gems are in the `Gemfile`, but the app loads no JavaScript |
 | Logic | `app/services/numerology_service.rb`, `app/services/svg_generator_service.rb` |
 | Diagram template | `app/templates/numerology.svg` (source: `numerology.sketch`) |
-| Tests | RSpec (`spec/`); outdated Minitest in `test/` |
+| Tests | RSpec (`spec/`) |
 | Infrastructure | Docker, Fly.io, Sentry |
 
 Key files:
@@ -76,6 +77,8 @@ app/
   templates/numerology.svg                # diagram template, fields by id (e.g. soul_cycle_1_1)
   views/numerologies/                     # form, result (_numerology.html.erb)
 spec/services/numerology_service_spec.rb  # formula tests for a sample date
+spec/services/svg_generator_service_spec.rb
+spec/requests/numerologies_spec.rb        # sign-in, access to one's own calculations only
 ```
 
 ## Calculation logic
@@ -172,11 +175,11 @@ flowchart TD
     C1 & C2 --> D1["255<br/>level 4 (S4)"]
 ```
 
-**Name numerology.** Every letter has a value from the classic table (`CLASSIC_NUMEROLOGY_MAP`) or the Chaldean table (`CHALDEAN_NUMEROLOGY_MAP`). Both tables only cover the letters a–z, which is why Polish characters cause an error (see [To do and to improve](#to-do-and-to-improve)). Example for the name from the test:
+**Name numerology.** Every letter has a value from the classic table (`CLASSIC_NUMEROLOGY_MAP`) or the Chaldean table (`CHALDEAN_NUMEROLOGY_MAP`). Both tables only cover the letters a–z, so the name is normalized first: Polish letters are replaced with their Latin equivalents (ł → l, ż → z), and spaces, hyphens, digits and other characters are skipped. Example for the name from the test:
 
 ```mermaid
 flowchart LR
-    N["First and last name<br/>lowercase, no spaces<br/>a–z only"] --> V["vowels<br/>a e i o u"]
+    N["First and last name<br/>ł → l, ż → z …<br/>letters a–z only"] --> V["vowels<br/>a e i o u"]
     N --> C["consonants<br/>all other letters, incl. y"]
     V --> LD["<b>LD</b> · soul number<br/>classic 12 → 3<br/>Chaldean 4"]
     V --> LC["<b>LC</b> · goal number<br/>classic 47 → 11<br/>Chaldean 31 → 4"]
@@ -213,7 +216,7 @@ To settle with the author before the mode can be considered done:
 1. The incarnation key sums the **unreduced** values (`.first`). Example: 29.09 gives 20 + 20 = 40 instead of 2 + 2 = 4. If the intent was to sum the reduced values, use `.last`.
 2. With a large key, `incarnation_cross` becomes negative. Example: born 29.09.2000 with personal day 29.09 gives −18.
 3. The negative aspect of the key is calculated only from the personal day date, ignoring the formative cycle date. This needs confirming.
-4. There are no RSpec tests for this mode.
+4. The RSpec tests describe the mode's current behaviour. Update them once points 1–3 are decided.
 
 ## Running locally
 
@@ -296,9 +299,15 @@ end
 bundle exec rspec
 ```
 
-- `spec/services/numerology_service_spec.rb` checks concrete results for a sample date (14.04.1994, 18:50). It is the main safety net when changing formulas: every change to the service should come with a test.
-- **The spec is partly out of date.** Since the formula change of 5 March 2024 (family cycles calculated from the negative aspect of the key, `:primal_matrix` layout), 2 expectations no longer match the code: `family_cycles` (spec: last cycle 292, code: 263) and `full_shaman_age` (spec: `[37, 547]`, code: `[8, 518]`). The spec values correspond to the old formula, which remains in the code as `:circle_mechanics`. The other 13 expectations match.
-- The `test/` directory (Minitest) is outdated scaffold code (fixtures without a user, no sign-in). It does not pass and should be removed.
+The tests need a running PostgreSQL. Create the test database with `bin/rails db:prepare RAILS_ENV=test`. As of December 2026: 42 examples, all passing.
+
+| File | What it checks |
+| --- | --- |
+| `spec/services/numerology_service_spec.rb` | concrete results for a sample date (14.04.1994, 18:50) in both layouts (`:primal_matrix`, `:circle_mechanics`), normalization of names with Polish letters, current behaviour of the "personal day" mode |
+| `spec/services/svg_generator_service_spec.rb` | writing the date, keys and full cycle pyramids into the SVG template |
+| `spec/requests/numerologies_spec.rb` | sign-in requirement, saving and showing a result, mode validation, access to one's own calculations only, public privacy policy |
+
+The service spec is the main safety net when changing formulas: every change to the service should come with a test.
 - If RSpec fails to start with `cannot load such file -- .../tailwindcss-rails...`, run `bundle pristine tailwindcss-rails` or `bundle install` again.
 
 ## Deployment
@@ -331,34 +340,29 @@ Access to the existing production environment (Fly.io, Sentry, database) has to 
 
 Based on a code review from December 2026, most important first.
 
-### Bugs
+### Fixed in December 2026
 
-- [ ] **Polish letters in the name crash the result page.** The letter maps in `NumerologyService` only cover a–z. Names like "Łukasz Żółć" or "Anna-Maria" raise `TypeError: nil can't be coerced into Integer` (`numerology_values`). Fix: transliterate (`I18n.transliterate`), skip characters not in the map, and add a test.
-- [ ] **The `/numerologies` list is broken and loads every user's records.** `index` uses `Numerology.all`, and the `_numerology.html.erb` partial needs `svg` and `numerology_data` locals it doesn't get. Scope it to `current_user.numerologies` and give it its own list view.
-- [ ] `set_numerology` looks up the record globally and only then checks ownership. Simpler and safer: `current_user.numerologies.find(params[:id])`.
+- Polish letters, hyphens and digits in the name no longer crash the result page: the name is transliterated and characters outside a–z are skipped.
+- The `/numerologies` list works and shows only the signed-in user's calculations. All actions look records up in `current_user.numerologies`.
+- Removed the extra `</div>` in `_numerology.html.erb`.
+- The privacy policy is reachable without signing in.
+- The JSON response includes `calculation_mode` and `personal_day_datetime`.
+- The service spec is updated to the March 2024 formula (the old values are now checked for `:circle_mechanics`). Added tests for the SVG generator and request specs. Removed the outdated Minitest suite (`test/`).
+
+### To do
+
 - [ ] "Personal day" mode: finish it following the list in [Work in progress](#work-in-progress-personal-day-mode).
-- [ ] The "Dzień osobisty" field toggle in the form relies on `DOMContentLoaded`, which doesn't fire on Turbo navigation. Replace it with a Stimulus controller.
-- [ ] `_numerology.html.erb` has one extra `</div>` that closes the page container early.
-
-### Security and maintenance
-
-- [ ] Rails 7.0 and Ruby 3.2 no longer receive security fixes. Upgrade to Rails 7.2/8.0 and Ruby 3.3+ (and Puma 6+).
 - [ ] Check the `default@example.com` account in production (see [Security](#security-and-private-data)).
-- [ ] The privacy policy is only reachable after sign-in (global `authenticate_user!`). Add `skip_before_action :authenticate_user!` to `StaticPagesController`. Its text is a generic template that needs adapting.
+- [ ] Rails 7.0 and Ruby 3.2 no longer receive security fixes. Upgrade to Rails 7.2/8.0 and Ruby 3.3+ (and Puma 6+).
+- [ ] Add CI (e.g. GitHub Actions with PostgreSQL) so `rspec` runs on every push.
+- [ ] The privacy policy text is a generic template that needs adapting.
 - [ ] Sentry traces 100% of requests (`traces_sample_rate = 1.0`). Lower it if traffic grows.
 - [ ] Add `null: false` to the `calculation_mode` column.
-
-### Tests
-
-- [ ] Update the `family_cycles` and `full_shaman_age` expectations in `numerology_service_spec.rb` to the current formula (once the author confirms `:primal_matrix` is correct) and add a separate test for `:circle_mechanics`.
-- [ ] Remove the outdated `test/` directory (Minitest) or rewrite it in RSpec.
-- [ ] Add tests for: "personal day" mode, Polish names, `SvgGeneratorService`, access limited to one's own records (request spec).
-- [ ] Add CI (e.g. GitHub Actions with PostgreSQL) so `rspec` runs on every push.
+- [ ] Decide on JavaScript: either remove the unused `turbo-rails`, `stimulus-rails` and `importmap-rails` gems, or wire them up. Once Turbo is enabled, the `DOMContentLoaded` script in `_form.html.erb` has to become a Stimulus controller.
 
 ### Cleanup
 
 - [ ] Remove dead code: `<% if false %>` blocks in the layout and in `show.html.erb`, the unused `:circle_mechanics` layout (or expose it), and the unfinished notes at the end of `numerology_service.rb`.
-- [ ] Translate the leftover scaffold strings ("Numerologies", "prohibited this numerology from being saved") and Devise messages (`config/locales`, `config.i18n.default_locale = :pl`).
+- [ ] Translate the leftover scaffold strings (e.g. "prohibited this numerology from being saved") and Devise messages (`config/locales`, `config.i18n.default_locale = :pl`).
 - [ ] Set `config.time_zone = "Warsaw"` if times should be interpreted as Polish local time.
-- [ ] Add the new fields (`calculation_mode`, `personal_day_datetime`) to the JSON response (`_numerology.json.jbuilder`).
 - [ ] Document the numerology rules (sources, definitions of the indicators) in a separate document: today they exist only in the code and the spec.

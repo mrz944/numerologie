@@ -124,7 +124,13 @@ class NumerologyService
   end
 
   def calculate_letters(letter_type)
-    @name.downcase.gsub(' ', '').downcase.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
+    normalized_name.gsub(letter_type == :vowels ? /[^aeiou]/ : /[aeiou]/, '').chars
+  end
+
+  # Tabele liter znają tylko a-z: polskie litery zamieniamy na odpowiedniki
+  # (ł -> l, ż -> z, ...), a pozostałe znaki (spacje, myślniki, cyfry) pomijamy.
+  def normalized_name
+    @normalized_name ||= ActiveSupport::Inflector.transliterate(@name.to_s).downcase.gsub(/[^a-z]/, '')
   end
 
   def numerology_values(numerology_map)
