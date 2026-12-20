@@ -1,268 +1,272 @@
 # Numerologie
 
-Prywatna aplikacja webowa w Ruby on Rails. Z imienia, daty i godziny urodzenia liczy zestaw wskaźników numerologicznych i rysuje je na diagramie SVG. Interfejs jest po polsku, a dostęp mają tylko użytkownicy z kontem założonym przez administratora.
+**English** | [Polski](README.pl.md)
 
-> **Opis przygotowany przez AI.** Ten README napisał asystent AI (Claude, Anthropic) w grudniu 2026 na podstawie kodu źródłowego, historii git i konfiguracji repozytorium. Ma pomóc nowej osobie szybko zrozumieć projekt i bezpiecznie zacząć nad nim pracę. Opisane błędy zostały sprawdzone w kodzie. Zasady numerologiczne (co jest „poprawnym” wynikiem) warto jednak potwierdzić z autorem.
+A private Ruby on Rails web app. It takes a name and a date and time of birth, calculates a set of numerology indicators, and draws them on an SVG diagram. The interface is in Polish. Only users whose accounts were created by an administrator can sign in.
 
-## Spis treści
+> **Written by AI.** This README was written by an AI assistant (Claude, by Anthropic) in December 2026, based on the source code, the git history and the repository configuration. Its purpose is to help a new developer understand the project quickly and start working on it safely. The bugs described here were verified against the code. The numerology rules themselves (what counts as a "correct" result) should still be confirmed with the author.
 
-- [Historia projektu](#historia-projektu)
-- [Co robi aplikacja](#co-robi-aplikacja)
-- [Architektura](#architektura)
-- [Logika obliczeń](#logika-obliczeń)
-- [Prace w toku: tryb „dzień osobisty”](#prace-w-toku-tryb-dzień-osobisty)
-- [Uruchomienie lokalne](#uruchomienie-lokalne)
-- [Konfiguracja](#konfiguracja)
-- [Testy](#testy)
-- [Wdrożenie](#wdrożenie)
-- [Bezpieczeństwo i dane prywatne](#bezpieczeństwo-i-dane-prywatne)
-- [Do wdrożenia i poprawy](#do-wdrożenia-i-poprawy)
+## Contents
 
-## Historia projektu
+- [Project history](#project-history)
+- [What the app does](#what-the-app-does)
+- [Architecture](#architecture)
+- [Calculation logic](#calculation-logic)
+- [Work in progress: "personal day" mode](#work-in-progress-personal-day-mode)
+- [Running locally](#running-locally)
+- [Configuration](#configuration)
+- [Tests](#tests)
+- [Deployment](#deployment)
+- [Security and private data](#security-and-private-data)
+- [To do and to improve](#to-do-and-to-improve)
 
-Cały kod napisał jeden autor, **Marcin Zadka** ([@mrz944](https://github.com/mrz944)), w historii git podpisany jako „MZ”. Rdzeń aplikacji powstał w ok. 10 dni w sierpniu 2023. Potem projekt był już tylko utrzymywany.
+## Project history
 
-| Okres | Co powstało |
+All of the code was written by one author, **Marcin Zadka** ([@mrz944](https://github.com/mrz944)), who appears as "MZ" in the git history. The core of the app was built in about 10 days in August 2023. Since then the project has only been maintained.
+
+| Period | What was built |
 | --- | --- |
-| lipiec 2025 | Alternatywny tryb obliczeń „Dzień osobisty”: migracja, pole w formularzu, zmiany w serwisie (w toku, zob. niżej) |
-| 5 marca 2024 | Korekta wzoru obliczeń numerologicznych |
-| 24–26 sierpnia 2023 | Logowanie (Devise) bez rejestracji, wyniki widoczne tylko dla właściciela, polityka prywatności, podpowiedzi przy skrótach, polskie komunikaty, szlif układu strony |
-| 18–22 sierpnia 2023 | Numerologia imienia (klasyczna i chaldejska), walidacja, refaktoryzacja serwisu, font Iowan Old Style, testy RSpec serwisu |
-| 17 sierpnia 2023 | Start projektu: szkielet Rails, serwis obliczeń, generator SVG, Tailwind, wdrożenie na Fly.io |
+| July 2025 | Alternative "Dzień osobisty" (personal day) calculation mode: migration, form field, service changes (work in progress, see below) |
+| 5 March 2024 | Change to the numerology calculation formula |
+| 24–26 August 2023 | Sign-in (Devise) without registration, results visible only to their owner, privacy policy, tooltips for abbreviations, Polish flash messages, layout polish |
+| 18–22 August 2023 | Name numerology (classic and Chaldean), validation, service refactoring, Iowan Old Style font, RSpec tests for the service |
+| 17 August 2023 | Project start: Rails skeleton, calculation service, SVG generator, Tailwind, deployment to Fly.io |
 
-## Co robi aplikacja
+## What the app does
 
-- **Użytkownicy:** zamknięte grono osób. Nie ma publicznej rejestracji. Logowanie przez e-mail i hasło (Devise).
-- **Główny przepływ:** logowanie → formularz (nazwa, data i godzina, tryb obliczeń) → przycisk „Oblicz” → strona wyniku z diagramem i liczbami.
-- **Strona główna** (`/`) to od razu formularz nowego obliczenia. Każdy wynik zapisuje się w bazie i widzi go tylko jego właściciel.
-- **Wynik zawiera:** diagram z cyklami duszy i cyklami rodowymi, drogę życia (DŻ), pełny wiek szamański (PWS), wielką liczbę daru (WLD) oraz liczby duszy, osobowości i celu (LD, LO, LC) w numerologii klasycznej i chaldejskiej.
+- **Users:** a closed group of people. There is no public registration. Sign-in uses email and password (Devise).
+- **Main flow:** sign in → form (name, date and time, calculation mode) → "Oblicz" (Calculate) button → result page with a diagram and numbers.
+- **The home page** (`/`) is the form for a new calculation. Every result is saved to the database and is visible only to its owner.
+- **A result contains:** a diagram of soul cycles and family cycles, life path (DŻ), full shaman age (PWS), great gift number (WLD), and the soul, personality and goal numbers (LD, LO, LC) in classic and Chaldean numerology.
 
-## Architektura
+## Architecture
 
-To mały monolit Rails: 2 modele, 1 główny kontroler i 2 serwisy, bez zadań w tle i bez zewnętrznych API. **Wyniki nie są zapisywane w bazie.** W bazie są tylko dane wejściowe, a wynik liczy się od nowa przy każdym otwarciu strony.
+This is a small Rails monolith: 2 models, 1 main controller and 2 services, with no background jobs and no external APIs. **Results are not stored in the database.** Only the inputs are stored, and the result is recalculated every time the result page is opened.
 
 ```mermaid
 flowchart LR
-    B[Przeglądarka<br/>formularz i wynik] -->|żądanie| C[NumerologiesController<br/>Devise: tylko zalogowani]
-    C <-->|zapis / odczyt| DB[(PostgreSQL<br/>users, numerologies)]
-    C -->|akcja show| S[NumerologyService<br/>wszystkie obliczenia]
-    S --> G[SvgGeneratorService<br/>wypełnia numerology.svg]
-    G --> V[Widok show<br/>diagram SVG i liczby]
+    B[Browser<br/>form and result] -->|request| C[NumerologiesController<br/>Devise: signed-in users only]
+    C <-->|read / write| DB[(PostgreSQL<br/>users, numerologies)]
+    C -->|show action| S[NumerologyService<br/>all calculations]
+    S --> G[SvgGeneratorService<br/>fills numerology.svg]
+    G --> V[show view<br/>SVG diagram and numbers]
     V -->|HTML| B
 ```
 
-| Warstwa | Technologia / plik |
+| Layer | Technology / file |
 | --- | --- |
-| Język i framework | Ruby 3.2.2, Rails 7.0.7 |
-| Baza danych | PostgreSQL; tabele `users` i `numerologies` |
-| Logowanie | Devise: tylko logowanie i walidacja (bez rejestracji i resetu hasła) |
-| Front | ERB, Tailwind CSS, Hotwire (Turbo, Stimulus), importmap; font Iowan Old Style |
-| Logika | `app/services/numerology_service.rb`, `app/services/svg_generator_service.rb` |
-| Szablon diagramu | `app/templates/numerology.svg` (źródło: `numerology.sketch`) |
-| Testy | RSpec (`spec/`); nieaktualny Minitest w `test/` |
-| Infrastruktura | Docker, Fly.io, Sentry |
+| Language and framework | Ruby 3.2.2, Rails 7.0.7 |
+| Database | PostgreSQL; tables `users` and `numerologies` |
+| Authentication | Devise: sign-in and validation only (no registration, no password reset) |
+| Frontend | ERB, Tailwind CSS, Hotwire (Turbo, Stimulus), importmap; Iowan Old Style font |
+| Logic | `app/services/numerology_service.rb`, `app/services/svg_generator_service.rb` |
+| Diagram template | `app/templates/numerology.svg` (source: `numerology.sketch`) |
+| Tests | RSpec (`spec/`); outdated Minitest in `test/` |
+| Infrastructure | Docker, Fly.io, Sentry |
 
-Najważniejsze pliki:
+Key files:
 
 ```
 app/
-  controllers/numerologies_controller.rb  # CRUD obliczeń, sprawdzanie właściciela
-  models/numerology.rb                    # nazwa, data, tryb obliczeń, data dnia osobistego
+  controllers/numerologies_controller.rb  # CRUD for calculations, ownership check
+  models/numerology.rb                    # name, date, calculation mode, personal day date
   models/user.rb                          # Devise
-  services/numerology_service.rb          # cała numerologia (bez zależności od bazy)
-  services/svg_generator_service.rb       # wpisuje wyniki w szablon SVG (Nokogiri)
-  templates/numerology.svg                # szablon diagramu, pola po id (np. soul_cycle_1_1)
-  views/numerologies/                     # formularz, wynik (_numerology.html.erb)
-spec/services/numerology_service_spec.rb  # testy wzorów na przykładowej dacie
+  services/numerology_service.rb          # all of the numerology (no database dependency)
+  services/svg_generator_service.rb       # writes results into the SVG template (Nokogiri)
+  templates/numerology.svg                # diagram template, fields by id (e.g. soul_cycle_1_1)
+  views/numerologies/                     # form, result (_numerology.html.erb)
+spec/services/numerology_service_spec.rb  # formula tests for a sample date
 ```
 
-## Logika obliczeń
+## Calculation logic
 
-Cała numerologia jest w jednej klasie, `NumerologyService`. Nie zależy od bazy danych: dostaje imię, datę i tryb, a zwraca hash z wynikami. To najważniejszy i najlepiej przetestowany plik w projekcie.
+All of the numerology lives in one class, `NumerologyService`. It does not depend on the database: it takes a name, a date and a mode, and returns a hash of results. It is the most important and best-tested file in the project.
 
-Podstawowa operacja to **redukcja**: sumowanie cyfr liczby, aż wynik spadnie poniżej 10 albo trafi na liczbę mistrzowską (11, 22, …, 99). Metoda `reduce` zwraca całą ścieżkę, np. `[32, 5]`. Widoki pokazują zwykle pierwszy i ostatni element.
+The basic operation is **reduction**: summing a number's digits until the result is below 10 or is a master number (11, 22, …, 99). The `reduce` method returns the whole path, e.g. `[32, 5]`. Views usually show the first and the last element.
 
-| Wskaźnik (klucz w hashu) | W interfejsie | Z czego liczony |
+The project uses Polish names for the indicators. The English names below are translations for orientation.
+
+| Indicator (hash key) | In the UI (Polish) | Calculated from |
 | --- | --- | --- |
-| `life_path` | DŻ – droga życia | suma cyfr DDMMRRRR |
-| `incarnation_key` | diagram | suma cyfr DDMM (w trybie „dzień osobisty” inny wzór) |
-| `incarnation_key_negative` | diagram | różnica dnia i miesiąca |
-| `soul_cycles`, `family_cycles` | diagram | klucz inkarnacji + kolejne cyfry roku, godziny i minuty, potem sumy parami (8 → 4 → 2 → 1) |
-| `full_shaman_age` | PWS – pełny wiek szamański | różnica i suma ostatnich cykli duszy i rodowych |
-| `full_gift_number` (+ `_negative`) | WLD – wielka liczba daru | liczba daru z cykli + dwie ostatnie cyfry roku |
-| `incarnation_cross` | druga liczba przy DŻ | droga życia minus klucz inkarnacji |
-| `classic_numerology`, `chaldean_numerology` | LD, LO, LC | litery imienia: samogłoski (dusza), spółgłoski (osobowość), wszystkie (cel) |
-| `destiny_number`, `turning_points`, `gift_number` | nie są wyświetlane | liczone, ale nieużywane w widokach |
+| `life_path` | DŻ – droga życia (life path) | sum of the digits of DDMMYYYY |
+| `incarnation_key` | diagram | sum of the digits of DDMM (a different formula in "personal day" mode) |
+| `incarnation_key_negative` | diagram | difference between day and month |
+| `soul_cycles`, `family_cycles` | diagram | incarnation key + successive digits of year, hour and minute, then pairwise sums (8 → 4 → 2 → 1) |
+| `full_shaman_age` | PWS – pełny wiek szamański (full shaman age) | difference and sum of the last soul and family cycles |
+| `full_gift_number` (+ `_negative`) | WLD – wielka liczba daru (great gift number) | gift number from the cycles + last two digits of the year |
+| `incarnation_cross` | second number next to DŻ | life path minus incarnation key |
+| `classic_numerology`, `chaldean_numerology` | LD, LO, LC (soul, personality, goal) | letters of the name: vowels (soul), consonants (personality), all (goal) |
+| `destiny_number`, `turning_points`, `gift_number` | not displayed | calculated but not used in views |
 
-Serwis zna też drugi układ diagramu, `:circle_mechanics` („mechanika koła”), ale aplikacja zawsze używa `:primal_matrix` („pierwotna matryca stworzenia”).
+The service also knows a second diagram layout, `:circle_mechanics` ("mechanika koła", wheel mechanics), but the app always uses `:primal_matrix` ("pierwotna matryca stworzenia", primal matrix of creation).
 
-## Prace w toku: tryb „dzień osobisty”
+## Work in progress: "personal day" mode
 
-W lipcu 2025 zaczęły się prace nad **alternatywnym** trybem obliczeń. Jest w repozytorium, ale traktuj go jako eksperymentalny. W kodzie oznaczają go komentarze `ALTERNATYWA`.
+Work on an **alternative** calculation mode started in July 2025. It is in the repository, but treat it as experimental. Comments marked `ALTERNATYWA` (alternative) point to it in the code.
 
-| Tryb (`calculation_mode`) | Status | Opis |
+| Mode (`calculation_mode`) | Status | Description |
 | --- | --- | --- |
-| `cykl_formujacy` | domyślny, sprawdzony | pierwotny sposób liczenia; mają go wszystkie istniejące rekordy |
-| `dzien_osobisty` | alternatywa, w toku | wymaga drugiej daty (`personal_day_datetime`); zmienia klucz inkarnacji i jego aspekt ujemny, a przez to wszystkie cykle |
+| `cykl_formujacy` (formative cycle) | default, verified | the original calculation; all existing records use it |
+| `dzien_osobisty` (personal day) | alternative, in progress | requires a second date (`personal_day_datetime`); changes the incarnation key and its negative aspect, and therefore all cycles |
 
-Co obejmuje ta zmiana:
+What the change includes:
 
-- migracja `db/migrate/20250723092310_add_calculation_mode_to_numerologies.rb` (kolumny `calculation_mode` z domyślną wartością `cykl_formujacy` i `personal_day_datetime`),
-- `enum` i walidacja w `app/models/numerology.rb`,
-- pole wyboru trybu w `app/views/numerologies/_form.html.erb` (opisane w interfejsie jako „eksperymentalny”),
-- nowe gałęzie w `NumerologyService#incarnation_key` i `#incarnation_key_negative`.
+- migration `db/migrate/20250723092310_add_calculation_mode_to_numerologies.rb` (columns `calculation_mode`, defaulting to `cykl_formujacy`, and `personal_day_datetime`),
+- `enum` and validation in `app/models/numerology.rb`,
+- a mode selector in `app/views/numerologies/_form.html.erb` (labelled "eksperymentalny", experimental, in the UI),
+- new branches in `NumerologyService#incarnation_key` and `#incarnation_key_negative`.
 
-Do ustalenia z autorem przed uznaniem trybu za gotowy:
+To settle with the author before the mode can be considered done:
 
-1. Klucz inkarnacji sumuje **nieskrócone** wartości (`.first`). Przykład: 29.09 daje 20 + 20 = 40 zamiast 2 + 2 = 4. Jeśli zamysłem była suma wartości skróconych, trzeba użyć `.last`.
-2. Przy dużym kluczu `incarnation_cross` wychodzi ujemny. Przykład: urodzenie 29.09.2000 i dzień osobisty 29.09 dają −18.
-3. Aspekt ujemny klucza liczony jest wyłącznie z daty dnia osobistego, bez daty cyklu formującego. Trzeba potwierdzić, że tak ma być.
-4. Brakuje testów RSpec dla tego trybu.
+1. The incarnation key sums the **unreduced** values (`.first`). Example: 29.09 gives 20 + 20 = 40 instead of 2 + 2 = 4. If the intent was to sum the reduced values, use `.last`.
+2. With a large key, `incarnation_cross` becomes negative. Example: born 29.09.2000 with personal day 29.09 gives −18.
+3. The negative aspect of the key is calculated only from the personal day date, ignoring the formative cycle date. This needs confirming.
+4. There are no RSpec tests for this mode.
 
-## Uruchomienie lokalne
+## Running locally
 
-Wymagania: Ruby 3.2.2 (`.ruby-version`), PostgreSQL 14+ i Bundler.
+Requirements: Ruby 3.2.2 (`.ruby-version`), PostgreSQL 14+ and Bundler.
 
 ```bash
 bundle install
-bin/rails db:prepare     # tworzy bazę, migruje i wczytuje db/seeds.rb
-bin/dev                  # serwer na http://localhost:3000 + tailwindcss:watch (Procfile.dev)
+bin/rails db:prepare     # creates the database, migrates and loads db/seeds.rb
+bin/dev                  # server on http://localhost:3000 + tailwindcss:watch (Procfile.dev)
 ```
 
-W środowisku development `db/seeds.rb` tworzy konto przykładowe `demo@example.com` z hasłem `password123`. Możesz podać własne dane:
+In development, `db/seeds.rb` creates a sample account `demo@example.com` with the password `password123`. You can provide your own:
 
 ```bash
-SEED_USER_EMAIL=ja@example.com SEED_USER_PASSWORD='TajneHaslo123!' bin/rails db:seed
+SEED_USER_EMAIL=me@example.com SEED_USER_PASSWORD='SecretPassword123!' bin/rails db:seed
 ```
 
-Konto można też założyć ręcznie w konsoli:
+You can also create an account in the console:
 
 ```ruby
 # bin/rails console
-User.create!(email: "ja@example.com", password: "TajneHaslo123!")
+User.create!(email: "me@example.com", password: "SecretPassword123!")
 ```
 
-## Konfiguracja
+## Configuration
 
-W repozytorium nie ma żadnych haseł, kluczy ani danych dostępowych do serwerów. Wzorce konfiguracji:
+The repository contains no passwords, keys or server credentials. Configuration templates:
 
-| Plik | Do czego | W repozytorium |
+| File | Purpose | In the repository |
 | --- | --- | --- |
-| `.env.example` | lista zmiennych środowiskowych z opisem | tak (wzór) |
-| `fly.toml.example` | konfiguracja wdrożenia Fly.io | tak (wzór); `fly.toml` jest w `.gitignore` |
-| `config/database.yml` | bazy development / test / production | tak; hasło produkcyjne tylko ze zmiennej |
-| `config/credentials.yml.enc` | zaszyfrowane `secret_key_base` | tak (zaszyfrowane) |
-| `config/master.key` | klucz do odszyfrowania credentials | **nie**; poproś autora albo wygeneruj nowe |
-| `db/seeds.local.rb` | prawdziwe konta użytkowników | **nie**; plik prywatny, w `.gitignore` |
+| `.env.example` | list of environment variables with descriptions | yes (template) |
+| `fly.toml.example` | Fly.io deployment configuration | yes (template); `fly.toml` is in `.gitignore` |
+| `config/database.yml` | development / test / production databases | yes; the production password comes only from an env variable |
+| `config/credentials.yml.enc` | encrypted `secret_key_base` | yes (encrypted) |
+| `config/master.key` | key to decrypt the credentials | **no**; ask the author or generate new credentials |
+| `db/seeds.local.rb` | real user accounts | **no**; private file, in `.gitignore` |
 
-### Zmienne środowiskowe
+### Environment variables
 
-| Zmienna | Gdzie potrzebna | Opis |
+| Variable | Where needed | Description |
 | --- | --- | --- |
-| `RAILS_MASTER_KEY` | produkcja | klucz do `config/credentials.yml.enc` (zamiast pliku `config/master.key`) |
-| `DATABASE_URL` | produkcja | adres bazy PostgreSQL; na Fly.io ustawia go `fly postgres attach` |
-| `NUMEROLOGIE_DATABASE_PASSWORD` | produkcja (opcjonalnie) | hasło do bazy, jeśli nie używasz `DATABASE_URL` |
-| `SENTRY_DSN` | produkcja (opcjonalnie) | raportowanie błędów; puste = Sentry wyłączony |
-| `RAILS_MAX_THREADS` | opcjonalnie | wielkość puli połączeń z bazą (domyślnie 5) |
-| `SEED_USER_EMAIL`, `SEED_USER_PASSWORD` | development | konto przykładowe z `db/seeds.rb` |
+| `RAILS_MASTER_KEY` | production | key for `config/credentials.yml.enc` (instead of the `config/master.key` file) |
+| `DATABASE_URL` | production | PostgreSQL URL; on Fly.io it is set by `fly postgres attach` |
+| `NUMEROLOGIE_DATABASE_PASSWORD` | production (optional) | database password, if you don't use `DATABASE_URL` |
+| `SENTRY_DSN` | production (optional) | error reporting; empty = Sentry disabled |
+| `RAILS_MAX_THREADS` | optional | database connection pool size (default 5) |
+| `SEED_USER_EMAIL`, `SEED_USER_PASSWORD` | development | sample account from `db/seeds.rb` |
 
-Przykład `.env` (Rails go nie wczytuje sam; użyj `export`, [direnv](https://direnv.net/) albo menedżera sekretów):
+Example `.env` (Rails does not load it by itself; use `export`, [direnv](https://direnv.net/) or a secrets manager):
 
 ```bash
 export RAILS_MASTER_KEY=0123456789abcdef0123456789abcdef
-export DATABASE_URL=postgres://numerologie:haslo@localhost:5432/numerologie_production
-export SENTRY_DSN=https://klucz@o000000.ingest.sentry.io/0000000
+export DATABASE_URL=postgres://numerologie:password@localhost:5432/numerologie_production
+export SENTRY_DSN=https://key@o000000.ingest.sentry.io/0000000
 ```
 
-### Nowe credentials (gdy nie masz `master.key`)
+### New credentials (if you don't have `master.key`)
 
 ```bash
 rm config/credentials.yml.enc
-EDITOR="code --wait" bin/rails credentials:edit   # tworzy nowy master.key i credentials
+EDITOR="code --wait" bin/rails credentials:edit   # creates a new master.key and credentials
 ```
 
-Nowy `master.key` przekaż na serwer jako `RAILS_MASTER_KEY`. Uwaga: zmiana `secret_key_base` wyloguje wszystkich użytkowników.
+Pass the new `master.key` to the server as `RAILS_MASTER_KEY`. Note: changing `secret_key_base` signs out all users.
 
-### Prawdziwe konta użytkowników
+### Real user accounts
 
-Konta produkcyjne zakłada się w pliku `db/seeds.local.rb`. `db/seeds.rb` wczytuje go automatycznie, jeśli istnieje. Plik jest w `.gitignore`.
+Production accounts go in `db/seeds.local.rb`. `db/seeds.rb` loads it automatically if it exists. The file is in `.gitignore`.
 
 ```ruby
-# db/seeds.local.rb (NIE commitować)
-User.find_or_create_by!(email: "osoba@example.com") do |user|
-  user.password = "SilneHaslo123!"
+# db/seeds.local.rb (DO NOT commit)
+User.find_or_create_by!(email: "person@example.com") do |user|
+  user.password = "StrongPassword123!"
 end
 ```
 
-## Testy
+## Tests
 
 ```bash
 bundle exec rspec
 ```
 
-- `spec/services/numerology_service_spec.rb` sprawdza konkretne wyniki dla przykładowej daty (14.04.1994, 18:50). To główne zabezpieczenie przy zmianach wzorów: każda zmiana w serwisie powinna mieć test.
-- **Spec jest częściowo nieaktualny.** Od zmiany wzoru z 5 marca 2024 (cykle rodowe liczone z aspektu ujemnego klucza, układ `:primal_matrix`) 2 oczekiwania nie zgadzają się z kodem: `family_cycles` (spec: ostatni cykl 292, kod: 263) i `full_shaman_age` (spec: `[37, 547]`, kod: `[8, 518]`). Wartości w specu odpowiadają staremu wzorowi, który w kodzie został jako `:circle_mechanics`. Pozostałe 13 oczekiwań się zgadza.
-- Katalog `test/` (Minitest) to nieaktualny kod wygenerowany przez scaffold (fixtures bez użytkownika, brak logowania). Nie przechodzi i jest do usunięcia.
-- Jeśli RSpec nie startuje z błędem `cannot load such file -- .../tailwindcss-rails...`, pomaga `bundle pristine tailwindcss-rails` albo ponowny `bundle install`.
+- `spec/services/numerology_service_spec.rb` checks concrete results for a sample date (14.04.1994, 18:50). It is the main safety net when changing formulas: every change to the service should come with a test.
+- **The spec is partly out of date.** Since the formula change of 5 March 2024 (family cycles calculated from the negative aspect of the key, `:primal_matrix` layout), 2 expectations no longer match the code: `family_cycles` (spec: last cycle 292, code: 263) and `full_shaman_age` (spec: `[37, 547]`, code: `[8, 518]`). The spec values correspond to the old formula, which remains in the code as `:circle_mechanics`. The other 13 expectations match.
+- The `test/` directory (Minitest) is outdated scaffold code (fixtures without a user, no sign-in). It does not pass and should be removed.
+- If RSpec fails to start with `cannot load such file -- .../tailwindcss-rails...`, run `bundle pristine tailwindcss-rails` or `bundle install` again.
 
-## Wdrożenie
+## Deployment
 
-Produkcja działa na [Fly.io](https://fly.io) w regionie `waw` (Warszawa), z obrazu budowanego przez `Dockerfile`.
+Production runs on [Fly.io](https://fly.io) in the `waw` region (Warsaw), from an image built by the `Dockerfile`.
 
 ```bash
-cp fly.toml.example fly.toml          # i wpisz nazwę swojej aplikacji w polu `app`
-fly launch --no-deploy               # tylko przy pierwszym wdrożeniu nowej aplikacji
-fly postgres create                  # baza, jeśli jeszcze jej nie ma
-fly postgres attach <nazwa-bazy>     # ustawia DATABASE_URL
+cp fly.toml.example fly.toml          # and set your app name in the `app` field
+fly launch --no-deploy               # only for the first deployment of a new app
+fly postgres create                  # database, if you don't have one yet
+fly postgres attach <database-name>  # sets DATABASE_URL
 fly secrets set RAILS_MASTER_KEY=... SENTRY_DSN=...
 fly deploy
 ```
 
-- Przy każdym wydaniu automatycznie uruchamia się `bin/rails db:prepare` (`release_command` w `fly.toml`).
-- Maszyny usypiają się bez ruchu (`min_machines_running = 0`), więc pierwsze wejście po przerwie trwa dłużej.
-- Konta użytkowników na produkcji: `fly ssh console -C "/rails/bin/rails console"`.
+- Every release automatically runs `bin/rails db:prepare` (`release_command` in `fly.toml`).
+- Machines stop when idle (`min_machines_running = 0`), so the first request after a break is slower.
+- User accounts in production: `fly ssh console -C "/rails/bin/rails console"`.
 
-Dostęp do istniejącej produkcji (Fly.io, Sentry, baza) trzeba dostać od autora. W repozytorium go nie ma.
+Access to the existing production environment (Fly.io, Sentry, database) has to come from the author. It is not in the repository.
 
-## Bezpieczeństwo i dane prywatne
+## Security and private data
 
-- Prawdziwe adresy e-mail i hasła użytkowników **nigdy** nie trafiają do repozytorium. Służy do tego `db/seeds.local.rb`.
-- `config/master.key`, `.env*` i `fly.toml` są w `.gitignore`.
-- Wczesna migracja `20230824071032_add_user_id_to_numerologies.rb` na pustej bazie tworzyła konto techniczne `default@example.com` ze stałym hasłem. Teraz hasło jest losowe. **Na istniejącej produkcji takie konto mogło powstać ze starym hasłem: trzeba je sprawdzić i usunąć albo zmienić mu hasło.**
-- Hasła użytkowników, którzy dostali je jawnym tekstem (np. mailem), warto zmienić.
+- Real user emails and passwords **never** go into the repository. Use `db/seeds.local.rb` for them.
+- `config/master.key`, `.env*` and `fly.toml` are in `.gitignore`.
+- The early migration `20230824071032_add_user_id_to_numerologies.rb` used to create a technical account `default@example.com` with a fixed password on an empty database. The password is now random. **On an existing production database this account may exist with the old password: check it and delete it or change its password.**
+- Users who received their passwords in plain text (e.g. by email) should change them.
 
-## Do wdrożenia i poprawy
+## To do and to improve
 
-Lista na podstawie przeglądu kodu z grudnia 2026, od najważniejszych.
+Based on a code review from December 2026, most important first.
 
-### Błędy
+### Bugs
 
-- [ ] **Polskie litery w imieniu wywalają stronę wyniku.** Mapy liter w `NumerologyService` znają tylko a–z. Dla „Łukasz Żółć” albo „Anna-Maria” pojawia się `TypeError: nil can't be coerced into Integer` (`numerology_values`). Rozwiązanie: transliteracja (`I18n.transliterate`) i pomijanie znaków spoza mapy, plus test.
-- [ ] **Lista `/numerologies` nie działa i pobiera rekordy wszystkich użytkowników.** `index` używa `Numerology.all`, a partial `_numerology.html.erb` wymaga zmiennych `svg` i `numerology_data`, których nie dostaje. Zawęzić do `current_user.numerologies` i dać osobny widok listy.
-- [ ] `set_numerology` szuka rekordu globalnie i dopiero potem sprawdza właściciela. Prościej i bezpieczniej: `current_user.numerologies.find(params[:id])`.
-- [ ] Tryb „dzień osobisty”: dokończyć według listy z sekcji [Prace w toku](#prace-w-toku-tryb-dzień-osobisty).
-- [ ] Przełączanie pola „Dzień osobisty” w formularzu opiera się na `DOMContentLoaded`, które nie odpala przy nawigacji Turbo. Zastąpić kontrolerem Stimulus.
-- [ ] W `_numerology.html.erb` jest jeden nadmiarowy `</div>`, który zamyka kontener strony.
+- [ ] **Polish letters in the name crash the result page.** The letter maps in `NumerologyService` only cover a–z. Names like "Łukasz Żółć" or "Anna-Maria" raise `TypeError: nil can't be coerced into Integer` (`numerology_values`). Fix: transliterate (`I18n.transliterate`), skip characters not in the map, and add a test.
+- [ ] **The `/numerologies` list is broken and loads every user's records.** `index` uses `Numerology.all`, and the `_numerology.html.erb` partial needs `svg` and `numerology_data` locals it doesn't get. Scope it to `current_user.numerologies` and give it its own list view.
+- [ ] `set_numerology` looks up the record globally and only then checks ownership. Simpler and safer: `current_user.numerologies.find(params[:id])`.
+- [ ] "Personal day" mode: finish it following the list in [Work in progress](#work-in-progress-personal-day-mode).
+- [ ] The "Dzień osobisty" field toggle in the form relies on `DOMContentLoaded`, which doesn't fire on Turbo navigation. Replace it with a Stimulus controller.
+- [ ] `_numerology.html.erb` has one extra `</div>` that closes the page container early.
 
-### Bezpieczeństwo i utrzymanie
+### Security and maintenance
 
-- [ ] Rails 7.0 i Ruby 3.2 nie dostają już poprawek bezpieczeństwa. Zaktualizować do Rails 7.2/8.0 i Ruby 3.3+ (oraz Puma 6+).
-- [ ] Sprawdzić na produkcji konto `default@example.com` (sekcja [Bezpieczeństwo](#bezpieczeństwo-i-dane-prywatne)).
-- [ ] Polityka prywatności jest dostępna tylko po zalogowaniu (globalne `authenticate_user!`). Dodać `skip_before_action :authenticate_user!` w `StaticPagesController`. Jej treść to ogólny szablon do dopasowania.
-- [ ] Sentry śledzi wydajność 100% żądań (`traces_sample_rate = 1.0`). Przy większym ruchu obniżyć.
-- [ ] Dodać `null: false` do kolumny `calculation_mode`.
+- [ ] Rails 7.0 and Ruby 3.2 no longer receive security fixes. Upgrade to Rails 7.2/8.0 and Ruby 3.3+ (and Puma 6+).
+- [ ] Check the `default@example.com` account in production (see [Security](#security-and-private-data)).
+- [ ] The privacy policy is only reachable after sign-in (global `authenticate_user!`). Add `skip_before_action :authenticate_user!` to `StaticPagesController`. Its text is a generic template that needs adapting.
+- [ ] Sentry traces 100% of requests (`traces_sample_rate = 1.0`). Lower it if traffic grows.
+- [ ] Add `null: false` to the `calculation_mode` column.
 
-### Testy
+### Tests
 
-- [ ] Zaktualizować oczekiwania `family_cycles` i `full_shaman_age` w `numerology_service_spec.rb` do obecnego wzoru (po potwierdzeniu z autorem, że wzór `:primal_matrix` jest właściwy) i dodać osobny test dla `:circle_mechanics`.
-- [ ] Usunąć nieaktualny katalog `test/` (Minitest) albo przepisać go na RSpec.
-- [ ] Dodać testy: tryb „dzień osobisty”, polskie imiona, `SvgGeneratorService`, dostęp tylko do własnych rekordów (request spec).
-- [ ] Dodać CI (np. GitHub Actions z PostgreSQL), żeby `rspec` uruchamiał się przy każdym pushu.
+- [ ] Update the `family_cycles` and `full_shaman_age` expectations in `numerology_service_spec.rb` to the current formula (once the author confirms `:primal_matrix` is correct) and add a separate test for `:circle_mechanics`.
+- [ ] Remove the outdated `test/` directory (Minitest) or rewrite it in RSpec.
+- [ ] Add tests for: "personal day" mode, Polish names, `SvgGeneratorService`, access limited to one's own records (request spec).
+- [ ] Add CI (e.g. GitHub Actions with PostgreSQL) so `rspec` runs on every push.
 
-### Porządki
+### Cleanup
 
-- [ ] Usunąć martwy kod: bloki `<% if false %>` w layoucie i w `show.html.erb`, nieużywany tryb `:circle_mechanics` (albo go udostępnić), urwane notatki na końcu `numerology_service.rb`.
-- [ ] Przetłumaczyć napisy ze scaffoldu („Numerologies”, „prohibited this numerology from being saved”) i komunikaty Devise (`config/locales`, `config.i18n.default_locale = :pl`).
-- [ ] Ustawić `config.time_zone = "Warsaw"`, jeśli godziny mają być interpretowane jako czas polski.
-- [ ] Dodać nowe pola (`calculation_mode`, `personal_day_datetime`) do odpowiedzi JSON (`_numerology.json.jbuilder`).
-- [ ] Opisać zasady numerologiczne (źródła, definicje wskaźników) w osobnym dokumencie: dziś są tylko w kodzie i w teście.
+- [ ] Remove dead code: `<% if false %>` blocks in the layout and in `show.html.erb`, the unused `:circle_mechanics` layout (or expose it), and the unfinished notes at the end of `numerology_service.rb`.
+- [ ] Translate the leftover scaffold strings ("Numerologies", "prohibited this numerology from being saved") and Devise messages (`config/locales`, `config.i18n.default_locale = :pl`).
+- [ ] Set `config.time_zone = "Warsaw"` if times should be interpreted as Polish local time.
+- [ ] Add the new fields (`calculation_mode`, `personal_day_datetime`) to the JSON response (`_numerology.json.jbuilder`).
+- [ ] Document the numerology rules (sources, definitions of the indicators) in a separate document: today they exist only in the code and the spec.
