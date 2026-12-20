@@ -16,12 +16,46 @@
     <%= form.text_field :name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
+  <%# ALTERNATYWA w toku: "Dzień osobisty" to eksperymentalny tryb obliczeń (zob. README). %>
+  <div class="my-5">
+    <%= form.label :calculation_mode, "Tryb obliczeń" %>
+    <%= form.select :calculation_mode, 
+                    options_for_select([['Cykl formujący', 'cykl_formujacy'], ['Dzień osobisty (eksperymentalny)', 'dzien_osobisty']], 
+                    numerology.calculation_mode), 
+                    {}, 
+                    { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full", 
+                      id: "calculation_mode_select" } %>
+  </div>
+
   <div class="my-5">
     <%= form.label :datetime, "Data" %>
     <%= form.datetime_field :datetime, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5" id="personal_day_datetime_container" style="<%= numerology.dzien_osobisty? ? '' : 'display: none;' %>">
+    <%= form.label :personal_day_datetime, "Dzień osobisty" %>
+    <%= form.datetime_field :personal_day_datetime, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
   <div>
     <%= form.submit "Oblicz", class: "w-full rounded-lg border py-3 px-5 text-md font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer" %>
   </div>
 <% end %>
+
+<%# TODO: DOMContentLoaded nie odpala przy nawigacji Turbo; docelowo kontroler Stimulus. %>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const calculationModeSelect = document.getElementById('calculation_mode_select');
+    const personalDayContainer = document.getElementById('personal_day_datetime_container');
+    
+    if (calculationModeSelect && personalDayContainer) {
+      calculationModeSelect.addEventListener('change', function() {
+        if (this.value === 'dzien_osobisty') {
+          personalDayContainer.style.display = '';
+        } else {
+          personalDayContainer.style.display = 'none';
+        }
+      });
+    }
+  });
+</script>

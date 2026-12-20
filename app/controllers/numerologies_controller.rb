@@ -9,7 +9,13 @@ class NumerologiesController < ApplicationController
 
   # GET /numerologies/1 or /numerologies/1.json
   def show
-    @numerology_data = NumerologyService.new(@numerology.name, @numerology.datetime, :primal_matrix).call
+    @numerology_data = NumerologyService.new(
+      @numerology.name, 
+      @numerology.datetime, 
+      :primal_matrix,
+      @numerology.calculation_mode,
+      @numerology.personal_day_datetime
+    ).call
     @svg = SvgGeneratorService.new(@numerology_data).call
   end
 
@@ -73,6 +79,6 @@ class NumerologiesController < ApplicationController
   end
 
   def numerology_params
-    params.require(:numerology).permit(:name, :datetime)
+    params.require(:numerology).permit(:name, :datetime, :calculation_mode, :personal_day_datetime)
   end
 end

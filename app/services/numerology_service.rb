@@ -15,10 +15,18 @@ class NumerologyService
       y: 1
     }.freeze
 
-  def initialize(name, datetime, graph_type=:primal_matrix)
+  def initialize(
+    name,
+    datetime,
+    graph_type=:primal_matrix,
+    calculation_mode='cykl_formujacy',
+    personal_day_datetime=nil
+  )
     @name = name
     @datetime = datetime
     @graph_type = graph_type
+    @calculation_mode = calculation_mode
+    @personal_day_datetime = personal_day_datetime
   end
 
   def call
@@ -135,12 +143,35 @@ class NumerologyService
     @life_path ||= reduce([sum_digits(@datetime.strftime('%d%m%Y'))])
   end
 
+  # ALTERNATYWA (w toku, od 07.2025): tryb 'dzien_osobisty' to eksperymentalny,
+  # alternatywny sposób liczenia klucza inkarnacji. Domyślny i sprawdzony jest
+  # 'cykl_formujacy'. Wzór nie został jeszcze potwierdzony:
+  # - sumowane są pierwsze (NIESKRÓCONE) elementy redukcji (`.first`), np. 29.09
+  #   daje 20 + 20 = 40 zamiast 2 + 2 = 4; jeśli zamysłem była suma wartości
+  #   skróconych, należy użyć `.last`,
+  # - przy dużym kluczu `incarnation_cross` może wyjść ujemny.
+  # Zobacz README, sekcja "Prace w toku".
   def incarnation_key
-    @incarnation_key ||= reduce([sum_digits(@datetime.strftime('%d%m'))])
+    @incarnation_key ||= if @calculation_mode == 'dzien_osobisty' && @personal_day_datetime.present?
+      # ALTERNATYWA: suma klucza z dnia osobistego i klucza z daty cyklu formującego
+      personal_day_values = reduce([sum_digits(@personal_day_datetime.strftime('%d%m'))])
+      cykl_formujacy_values = reduce([sum_digits(@datetime.strftime('%d%m'))])
+      reduce([personal_day_values.first + cykl_formujacy_values.first])
+    else
+      # Domyślnie (cykl_formujacy): suma cyfr DDMM
+      reduce([sum_digits(@datetime.strftime('%d%m'))])
+    end
   end
 
   def incarnation_key_negative
-    @incarnation_key_negative ||= [(@datetime.strftime('%d').to_i - @datetime.strftime('%m').to_i).abs]
+    @incarnation_key_negative ||= if @calculation_mode == 'dzien_osobisty' && @personal_day_datetime.present?
+      # ALTERNATYWA: różnica dnia i miesiąca liczona tylko z daty dnia osobistego
+      # (do potwierdzenia, czy data cyklu formującego nie powinna tu wpływać)
+      [(@personal_day_datetime.strftime('%d').to_i - @personal_day_datetime.strftime('%m').to_i).abs]
+    else
+      # Domyślnie (cykl_formujacy): |dzień - miesiąc|
+      [(@datetime.strftime('%d').to_i - @datetime.strftime('%m').to_i).abs]
+    end
   end
 
   def destiny_number
