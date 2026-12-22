@@ -4,7 +4,7 @@
 
 A private Ruby on Rails web app. It takes a name and a date and time of birth, calculates a set of numerology indicators, and draws them on an SVG diagram. The interface is in Polish. Only users whose accounts were created by an administrator can sign in.
 
-> **Written by AI.** This README was written by an AI assistant (Claude, by Anthropic) in December 2026, based on the source code, the git history and the repository configuration. Its purpose is to help a new developer understand the project quickly and start working on it safely. The bugs described here were verified against the code. The numerology rules themselves (what counts as a "correct" result) should still be confirmed with the author.
+> **Description written by AI.** The application code was written by the author, Marcin Zadka. The AI assistant (Claude, by Anthropic) wrote only this README and the explanatory comments in the code, in December 2026, based on the source code, the git history and the repository configuration. The README is meant to help a new developer understand the project quickly and start working on it safely. The bugs described here were verified against the code. The numerology rules themselves (what counts as a "correct" result) should still be confirmed with the author.
 
 ## Contents
 
@@ -354,7 +354,6 @@ Based on a code review from December 2026, most important first.
 - [ ] "Personal day" mode: finish it following the list in [Work in progress](#work-in-progress-personal-day-mode).
 - [ ] Check the `default@example.com` account in production (see [Security](#security-and-private-data)).
 - [ ] Rails 7.0 and Ruby 3.2 no longer receive security fixes. Upgrade to Rails 7.2/8.0 and Ruby 3.3+ (and Puma 6+).
-- [ ] Add CI (e.g. GitHub Actions with PostgreSQL) so `rspec` runs on every push.
 - [ ] The privacy policy text is a generic template that needs adapting.
 - [ ] Sentry traces 100% of requests (`traces_sample_rate = 1.0`). Lower it if traffic grows.
 - [ ] Add `null: false` to the `calculation_mode` column.

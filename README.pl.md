@@ -4,7 +4,7 @@
 
 Prywatna aplikacja webowa w Ruby on Rails. Z imienia, daty i godziny urodzenia liczy zestaw wskaźników numerologicznych i rysuje je na diagramie SVG. Interfejs jest po polsku, a dostęp mają tylko użytkownicy z kontem założonym przez administratora.
 
-> **Opis przygotowany przez AI.** Ten README napisał asystent AI (Claude, Anthropic) w grudniu 2026 na podstawie kodu źródłowego, historii git i konfiguracji repozytorium. Ma pomóc nowej osobie szybko zrozumieć projekt i bezpiecznie zacząć nad nim pracę. Opisane błędy zostały sprawdzone w kodzie. Zasady numerologiczne (co jest „poprawnym” wynikiem) warto jednak potwierdzić z autorem.
+> **Opis przygotowany przez AI.** Kod aplikacji napisał autor, Marcin Zadka. Asystent AI (Claude, Anthropic) napisał tylko ten README i komentarze objaśniające w kodzie, w grudniu 2026, na podstawie kodu źródłowego, historii git i konfiguracji repozytorium. README ma pomóc nowej osobie szybko zrozumieć projekt i bezpiecznie zacząć nad nim pracę. Opisane błędy zostały sprawdzone w kodzie. Zasady numerologiczne (co jest „poprawnym” wynikiem) warto jednak potwierdzić z autorem.
 
 ## Spis treści
 
@@ -352,7 +352,6 @@ Lista na podstawie przeglądu kodu z grudnia 2026, od najważniejszych.
 - [ ] Tryb „dzień osobisty”: dokończyć według listy z sekcji [Prace w toku](#prace-w-toku-tryb-dzień-osobisty).
 - [ ] Sprawdzić na produkcji konto `default@example.com` (sekcja [Bezpieczeństwo](#bezpieczeństwo-i-dane-prywatne)).
 - [ ] Rails 7.0 i Ruby 3.2 nie dostają już poprawek bezpieczeństwa. Zaktualizować do Rails 7.2/8.0 i Ruby 3.3+ (oraz Puma 6+).
-- [ ] Dodać CI (np. GitHub Actions z PostgreSQL), żeby `rspec` uruchamiał się przy każdym pushu.
 - [ ] Treść polityki prywatności to ogólny szablon do dopasowania.
 - [ ] Sentry śledzi wydajność 100% żądań (`traces_sample_rate = 1.0`). Przy większym ruchu obniżyć.
 - [ ] Dodać `null: false` do kolumny `calculation_mode`.
